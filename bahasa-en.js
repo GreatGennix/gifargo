@@ -15,7 +15,16 @@ const EN_KARTU = [
   ['Mushroom House', 'Cozy', 'A home does not need to be grand. It only needs to make you want to come back.'], ['Stone Castle', 'Solid', 'Castles are built by people who return each morning with one more stone.'], ['Boat House', 'Adventurer', 'You can settle down and still keep an ocean in your chest.'], ['Teapot House', 'Warm', 'The warmth you keep will always be enough for one more guest.'],
   ['Song of the Lute', 'Gentle', 'Some songs can only be heard once you stop rushing.'], ['Torch Dance', 'Joyful', 'Dance while the fire is lit. We will gather wood again tomorrow.'],
   ['Aurora Stag', 'Wonder', 'The darkest sky picks the coldest night to dance.'], ['Star Whale', 'Deep', 'Where no light can reach, it carries stars of its own.'], ['Sakura Garden', 'Present', 'It blooms only briefly, and that is exactly why everyone stops to look.'],
-  ['Dawn Dragon', 'Power', 'It does not chase the sun. The sun rises in its grip.'], ['Phoenix', 'Reborn', 'Your ashes do not prove you are finished. They are the nest where you are born again.'], ['Cosmic Gifargo', 'Vast', 'You are not a speck in the universe. You are the universe, learning to be you.'], ['Gate of Time', 'Now', 'The past has closed its door gently. The one open before you is today.']
+  ['Dawn Dragon', 'Power', 'It does not chase the sun. The sun rises in its grip.'], ['Phoenix', 'Reborn', 'Your ashes do not prove you are finished. They are the nest where you are born again.'], ['Cosmic Gifargo', 'Vast', 'You are not a speck in the universe. You are the universe, learning to be you.'], ['Gate of Time', 'Now', 'The past has closed its door gently. The one open before you is today.'],
+  ['Jar of Fireflies', 'Small Light', 'Beautiful things never ask to be held. Lift the lid, and their light still remembers you.'], ['Window', 'Open', 'The same old house feels new once its window is open.'], ['Letter', 'News', 'One short message can change a whole day for someone. You can be the one who sends it.'], ['Ladder', 'Step by Step', 'Nobody has ever jumped to the moon. People climb one rung, then one more.'],
+  ['Telescope', 'Vision', 'Look far to choose a direction, look close to choose a step.'], ['Music Box', 'Memory', 'An old song reminds you where you learned to dance.'], ['Goldfish', 'Supple', 'Water never stops a fish that knows how to turn.'], ['Rain Cloud', 'Relief', 'A cloud that cries grows light again, and the ground below it turns green.'],
+  ['Campfire', 'Together', 'A single log goes out quickly. A few logs side by side stay warm all night.'], ['Masks', 'Role', 'Play as many parts as you like, as long as you remember who goes home when the stage goes dark.'], ['Pocket Watch', 'On Time', 'Five minutes fully used are longer than an hour that slips by.'],
+  ['Lighthouse', 'Faithful', 'A lighthouse never chases ships. It shines where it stands, and that is what saves them.'], ['Swan', 'Grace', 'What looks calm on the surface keeps paddling underneath. Both can be true.'], ['Lotus', 'Pure', 'Mud does not cling to what keeps growing toward the light.'], ['Comet', 'Soaring', 'There is a season for slow. There is also a night when you have to fly.'],
+  ['Hot Air Balloon', 'Rising', 'Sometimes all it takes to rise is letting go of one bag of sand.'], ['Sword in the Stone', 'Worthy', 'Strength comes to the hand that returns, even after a hundred failed pulls.'], ['Owl', 'Wise', 'The wise listen twice before they speak once.'], ['Labyrinth', 'Explore', 'Even a dead end brings news: this place is checked, so try the next turn.'], ['Eclipse', 'Passing', 'Even the deepest dark is only passing through. The sun never left.'],
+  ['Tiger', 'Self-Assurance', 'A tiger does not roar all the time. It knows its strength without announcing it.'], ['Volcano', 'Passion', 'What burns inside you needs a way out. Give it something to make.'], ['Violin', 'Harmony', 'A string pulled too tight will snap, and one left too loose loses its voice.'], ['Fox', 'Recovery', 'Deep sleep is the oldest kind of cunning. Tomorrow you wake up sharper.'], ['Chess Queen', 'Strategy', 'The best move often appears once you stop rushing to attack.'], ['Peacock', 'Pride', 'Open your feathers without hiding the light of other birds.'],
+  ['Star Train', 'Journey', 'This train never asks how many years late you are. It only asks: coming aboard?'], ['Tower of Books', 'Knowledge', 'Every finished book adds a floor, and from up there you can see further.'], ['Lantern Tree', 'Gratitude', 'Hang one good thing on it every night. A year from now your tree will be full of light.'], ['Crystal Cave', 'Talent', 'Crystals grow in the dark, slowly, without an audience. So does talent.'], ['Puppet Stage', 'Control', 'Once you notice who holds the strings, you can start to dance on your own.'],
+  ['Moon Wolf', 'Instinct', 'It walks alone because it knows where it is going.'], ['World Turtle', 'Perseverance', 'It carries a mountain on its back and keeps walking. Slowly, and it has never once stopped.'], ['Sun Lion', 'Leader', 'The light of a leader makes the people nearby shine too.'], ['Cloud Palace', 'Aspiration', 'Build your palace in the clouds. Then work on the stairs, one step every day.'],
+  ['Kraken', 'Depth', 'The thing you fear on the ocean floor turns out to guard the greatest treasure.'], ['Stone Giant', 'Rising Up', 'It slept a thousand years until moss grew on its shoulders, and it still rose when called.'], ['Thunderbird', 'Breakthrough', 'To these wings, the storm is the wind they have long been waiting for.'], ['Eternal Ring', 'Whole', 'Every ending you hold with an open heart turns into a new beginning.'], ['Wave Tamer', 'Forged', 'For thirty days you came to face it. Now the wave is the one lifting you.']
 ];
 const EN_JULUKAN = [
   ['First Spark', 'Every great fire was once this small. You have already lit it.'], ['Owner of the Choice', 'Yesterday was no accident. Today you choose again.'], ['Keeper of Embers', 'You do not have to be strong all day. Just strong in the hard minute.'], ['Morning Tamer', 'Tomorrow you wake up as someone who keeps their word.'], ['Closed Fist', 'Five days are in your grip. Do not open your hand.'],
@@ -446,7 +455,7 @@ Medali emas = Gold medal
 Medali rubi = Ruby medal
 Medali pelangi = Rainbow medal
 Sudah kamu raih. = You earned this.
-dari 50 kartu sudah kamu temukan = of 50 cards found
+dari 90 kartu sudah kamu temukan = of 90 cards found
 Peluang = Odds
 Belum ditemukan = Not found yet
 Terlihat karena mode penjelajah = Visible because of explorer mode
@@ -731,7 +740,7 @@ Pakai skinnya = Wear the skin
 Lepas skinnya = Take the skin off
 Kartu hari ini = Today's card
 Hadiah campaign = Campaign reward
-Satu dari 50 kartu, satu kalimat untuk harimu. = One of 50 cards, one line for your day.
+Satu dari 90 kartu, satu kalimat untuk harimu. = One of 90 cards, one line for your day.
 Robek bungkusnya = Tear the pack open
 Balik kartunya = Flip the card
 Ketuk sekali. = Tap once.

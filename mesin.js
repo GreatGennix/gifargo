@@ -121,14 +121,15 @@ function isiKota(semua, p) {
 // Jaminan: paling lama 10 bungkus untuk Super Rare ke atas, 60 untuk Mythos ke atas, 150 untuk Beyond.
 const TINGKAT = [null, {k: 'C', n: 'Common', p: 42}, {k: 'R', n: 'Rare', p: 27}, {k: 'SR', n: 'Super Rare', p: 16}, {k: 'E', n: 'Epic', p: 8.5}, {k: 'L', n: 'Legendary', p: 4}, {k: 'M', n: 'Mythos', p: 1.8}, {k: 'B', n: 'Beyond', p: .7}];
 const JAMIN = [[7, 150], [6, 60], [3, 10]];
-// 21 kartu pertama tidak boleh berpindah nomor: yang tersimpan di tiap hari adalah nomornya
-const TK_KARTU = Array(21).fill(2).concat(Array(16).fill(1), Array(6).fill(4), [5, 5, 5, 6, 6, 7, 7]);
+// kartu yang sudah ada tidak boleh berpindah nomor: yang tersimpan di tiap hari adalah nomornya. Kartu baru selalu di belakang
+const TK_KARTU = Array(21).fill(2).concat(Array(16).fill(1), Array(6).fill(4), [5, 5, 5, 6, 6, 7, 7], Array(11).fill(1), Array(9).fill(2), Array(6).fill(3), Array(5).fill(4), Array(4).fill(5), [6, 6, 6, 7, 7]);
 [2, 4, 8, 14, 15, 16, 18, 19, 20].forEach((i) => { TK_KARTU[i] = 3; });
+const KARTU_K = 89; // tidak pernah keluar dari bungkus: hanya untuk yang menamatkan 30 Hari Ditempa di level Penuh
 const koleksi = (semua) => { const r = {}; Object.keys(semua).sort().forEach((t) => { [semua[t].kartu, ...(semua[t].kartu2 || [])].forEach((k) => { if (k !== undefined) (r[k] = r[k] || []).push(t); }); }); return r; };
 // berapa bungkus sejak terakhir mendapat tingkat tertentu ke atas
 function sejak(semua, kini, tk) { let n = 0; for (const t of Object.keys(semua).filter((x) => x < kini && semua[x].kartu !== undefined).sort().reverse()) { if ([semua[t].kartu, ...(semua[t].kartu2 || [])].some((k) => TK_KARTU[k] >= tk)) break; n++; } return n; }
 function ambilKartu(semua, kini, {acak = Math.random, min = 1} = {}) {
-  const P = koleksi(semua), L = (tk) => TK_KARTU.map((x, i) => x === tk ? i : -1).filter((i) => i >= 0), baru = (tk) => L(tk).filter((i) => !P[i]); if (min === 1) for (const [tk, n] of JAMIN) if (sejak(semua, kini, tk) >= n - 1) { min = tk; break; }
+  const P = koleksi(semua), L = (tk) => TK_KARTU.map((x, i) => x === tk && i !== KARTU_K ? i : -1).filter((i) => i >= 0), baru = (tk) => L(tk).filter((i) => !P[i]); if (min === 1) for (const [tk, n] of JAMIN) if (sejak(semua, kini, tk) >= n - 1) { min = tk; break; }
   const W = TINGKAT.map((T, tk) => !T || tk < min ? 0 : T.p), total = W.reduce((a, b) => a + b, 0); let r = acak() * total, tk = W.findIndex((w) => (r -= w) < 0); if (tk < 1) tk = 7;
   const lalu = new Set(Array.from({length: 7}, (_, i) => (semua[geser(kini, -i - 1)] || {}).kartu)); let C = baru(tk); // kartu yang belum dimiliki didahulukan
   if (!C.length) C = L(tk).filter((i) => !lalu.has(i)); if (!C.length) C = L(tk); return C[Math.floor(acak() * C.length)];
@@ -164,7 +165,7 @@ function rekap(semua, p, kini) {
     if (w === 'hijau' && lalu === 'merah' && geser(tLalu, 1) === t) r.bangkit++;
     lalu = w; tLalu = t;
   });
-  r.P = koleksi(semua); r.tempa = !!((p.camp || {}).tempa || {}).selesai; r.buku = (((p.camp || {}).otak || {}).buku || []).length;
+  r.P = koleksi(semua); const T0 = (p.camp || {}).tempa0, T1 = (p.camp || {}).tempa || {}; r.tempa = !!(T1.selesai || T0); r.penuh = !!((T1.selesai && T1.lv === 'penuh') || (T0 && T0.lv === 'penuh')); r.buku = (((p.camp || {}).otak || {}).buku || []).length;
   const c = karakter(semua, p); r.utuh = Object.values(c.b).filter((x) => levelSifat(x).lv >= 3).length;
   return r;
 }
@@ -240,4 +241,4 @@ function baca(teks, kini, en = typeof bahasaKu === 'function' && bahasaKu() === 
   r.n = s ? s[0].toUpperCase() + s.slice(1) : ''; r.kat = tebakBidang(teks); return r;
 }
 
-if (typeof module !== 'undefined') module.exports = {BANGUNAN, NAMA_B, pilihBangunan, isiKota, butuhHias, TINGKAT, TK_KARTU, sejak, ambilKartu, koleksi, XP_MIMPI, hitungBersih, jamBersih, tingkatApi, HARI, BULAN, BIDANG, WUJUD, MEDALI, iso, keTgl, geser, hariKe, selisih, keMenit, keJam, targetAir, kapanDari, xpTugas, nilaiHari, warnaHari, xpHari, butuh, levelDari, wujudDari, levelSifat, karakter, rekap, tugasHari, berikutnya, kelebihan, baca, tebakBidang, cocokRutin, dariRutin, urut};
+if (typeof module !== 'undefined') module.exports = {BANGUNAN, NAMA_B, pilihBangunan, isiKota, butuhHias, TINGKAT, TK_KARTU, KARTU_K, sejak, ambilKartu, koleksi, XP_MIMPI, hitungBersih, jamBersih, tingkatApi, HARI, BULAN, BIDANG, WUJUD, MEDALI, iso, keTgl, geser, hariKe, selisih, keMenit, keJam, targetAir, kapanDari, xpTugas, nilaiHari, warnaHari, xpHari, butuh, levelDari, wujudDari, levelSifat, karakter, rekap, tugasHari, berikutnya, kelebihan, baca, tebakBidang, cocokRutin, dariRutin, urut};

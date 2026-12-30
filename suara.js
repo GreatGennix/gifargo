@@ -30,6 +30,12 @@ const BUNYI = (() => {
     klik: () => petik(880, 0, .12, .05), centang: () => { const n = performance.now(); naik = n - terakhir < 9000 ? Math.min(naik + 1, 5) : 0; terakhir = n; petik(N[naik]); petik(N[naik + 2], .09); }, batal: () => petik(330, 0, .3, .09),
     air: () => { tetes(420); tetes(560, .11); }, langkah: () => { petik(196, 0, .18, .2); petik(196, .14, .18, .16); }, tuntas: () => [0, 2, 4, 5, 7].forEach((i, k) => petik(N[i], k * .1, 1.6)), naik: () => { [0, 2, 4, 7].forEach((i, k) => petik(N[i], k * .13, 2)); [N[2], N[4], N[7]].forEach((f) => petik(f, .62, 2.8, .14)); }
   };
+  // kartu yang hidup
+  Object.assign(M, {
+    aura: () => { desir(90, 4200, 1.5, .36); lentur([[0, 48], [.9, 98], [1.8, 65]], {lama: 2.2, kuat: .5, j: 'triangle', lp: 700}); [0, 2, 4, 7].forEach((i, k) => petik(N[i] * (k > 2 ? 2 : 1), .55 + k * .07, 3, .12)); [98, 147].forEach((f) => petik(f, .5, 2.6, .28)); desir(6000, 1200, 2, .07, .7, .5); },
+    guntur: () => { desir(5200, 700, .10, .5, 0, .5); desir(420, 60, 1.5, .55, .05, .5); lentur([[0, 120], [.3, 38]], {lama: 1.1, kuat: .55, t: .04}); desir(200, 70, 1.3, .30, .35, .6); }, debur: () => { desir(160, 1500, .7, .34, 0, .5); desir(1900, 240, 1.7, .30, .42, .45); lentur([[0, 74], [.6, 40]], {lama: 1, kuat: .34, t: .3}); tetes(760, .9); tetes(560, 1.12); },
+    nyala: () => { desir(200, 2400, .42, .38, 0, .6); desir(1200, 300, .9, .18, .28, .5); petik(98, .02, .8, .3); }, percikK: () => { desir(380, 2600, .26, .26, 0, .7); [440, 620, 520, 760].forEach((f, i) => tetes(f, .08 + i * .09)); lentur([[0, 92], [.3, 56]], {lama: .6, kuat: .3}); }
+  });
   Object.assign(M, {
     jeli: (i, on) => on ? JELI[((i % 12) + 12) % 12]() : jeli([392, 330, 294, 262][i % 4], false), pling: () => { petik(1568, 0, 1.3, .13); petik(2093, .07, 1.5, .10); petik(1046.5, .0, .9, .07); }, geser: () => desir(900, 2100, .10, .05), jeliPenuh: () => { [0, 2, 4, 5, 7].forEach((i, k) => jeli([196, 261.6, 329.6, 392, 523.3][k], true, k * .075)); [N[2], N[4], N[7]].forEach((f) => petik(f, .42, 2.2, .1)); },
     api: () => { desir(180, 2600, .75, .34); desir(900, 300, 1.6, .10, .45, .5); petik(98, .05, 1.1, .34); [N[0], N[2], N[4]].forEach((f, k) => petik(f, .42 + k * .1, 2.2, .12)); }, warna: () => { desir(240, 5200, 1.1, .30); [0, 2, 4, 5, 7].forEach((i, k) => petik(N[i], .30 + k * .085, 2.4, .13)); [N[2] * 2, N[4] * 2].forEach((f) => petik(f, .95, 2.6, .06)); petik(98, .05, 1.4, .36); },

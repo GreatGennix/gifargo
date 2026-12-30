@@ -224,7 +224,7 @@ let antreG = 0; const lukis = () => { antreG = 0; if (PAPAN.sibuk) return; const
 // sesudah menggambar: angka bergulir, api dinyalakan, karakter didandani
 function sesudah(w) {
   w.querySelectorAll('[data-ang]').forEach((el) => { const v = +el.dataset.ang, a = el._v ?? (el.dataset.dari !== undefined ? +el.dataset.dari : v); el._v = v; if (el._j) { if (el._tuju === v) { el.textContent = el._teks; return; } cancelAnimationFrame(el._j); el._j = 0; } if (a === v || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const akhir = el.textContent, ds = +(el.dataset.des || 0), t0 = performance.now(), lama = el.dataset.dari !== undefined ? 1100 : 650; el._tuju = v; const jalan = (t) => { const q = Math.min(1, (t - t0) / lama), z = 1 - (1 - q) ** 4; if (q >= 1 || !el.isConnected) { el.textContent = akhir; el._j = 0; return; } el._teks = (a + (v - a) * z).toLocaleString(bhs(), {maximumFractionDigits: ds}); el.textContent = el._teks; el._j = requestAnimationFrame(jalan); }; el._j = requestAnimationFrame(jalan); });
-  GESER.pasang(w); NYALA.cari(); dandani(); kotakan(); TUBUH3.pasang(); KURSOR.atur((S.gayaSim || S.mulai || S.memuat) ? '' : gayaKu().k === '-' ? '' : gayaKu().k); BUNYI_S.atur();
+  GESER.pasang(w); AURA.pasang(); NYALA.cari(); dandani(); kotakan(); TUBUH3.pasang(); KURSOR.atur((S.gayaSim || S.mulai || S.memuat) ? '' : gayaKu().k === '-' ? '' : gayaKu().k); BUNYI_S.atur();
 }
 // kota mengikuti jam, tugas, dan mimpi
 // suasana kota mengikuti jam sungguhan. S.suaCoba dipakai saat orang mencoba satu suasana dari pop-up jadwal
