@@ -2,7 +2,7 @@
 # Jalankan setiap kali ada berkas yang berubah: python3 alat/rakit.py
 import os,hashlib,json
 A=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-def kirim(r): return not (r.startswith(('alat/','uji/','.','img/layar/')) or '__pycache__' in r or r in ('README.md','LISENSI.md','uji3d.html','sw.js','model/tokoh.glb','img/bagikan.jpg','img/ikon3d/gembok.webp','img/ikon3d/bintang.webp','img/kartu/e_x.webp'))
+def kirim(r): return not (r.startswith(('alat/','uji/','.','img/layar/')) or '__pycache__' in r or r in ('README.md','LISENSI.md','uji3d.html','sw.js','model/tokoh.glb','img/ikon3d/gembok.webp','img/ikon3d/bintang.webp','img/kartu/e_x.webp'))
 B={}
 for d,_,F in os.walk(A):
     for f in F:

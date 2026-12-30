@@ -9,6 +9,6 @@ self.addEventListener('install', (ev) => ev.waitUntil(semua(INTI, true)));
 self.addEventListener('activate', (ev) => ev.waitUntil((async () => { const laci = await caches.open(LACI), pakai = new Set(Object.keys(BERKAS).map(kunci)); await Promise.all((await laci.keys()).filter((r) => !pakai.has(r.url)).map((r) => laci.delete(r))); await self.clients.claim(); })()));
 self.addEventListener('message', (ev) => { if (ev.data === 'pakai') self.skipWaiting(); else if (ev.data === 'lengkapi') ev.waitUntil(semua(LAIN, false)); });
 self.addEventListener('fetch', (ev) => {
-  const r = ev.request; if (r.method !== 'GET' || !r.url.startsWith(dasar)) return; let k = decodeURIComponent(new URL(r.url).pathname.slice(new URL(dasar).pathname.length)); if (k === '' || (r.mode === 'navigate' && !BERKAS[k])) k = 'index.html'; if (!BERKAS[k]) return;
+  const r = ev.request; if (r.method !== 'GET' || !r.url.startsWith(dasar)) return; let k = decodeURIComponent(new URL(r.url).pathname.slice(new URL(dasar).pathname.length)); if (k === '') k = 'index.html'; if (!BERKAS[k]) return;
   ev.respondWith((async () => { const laci = await caches.open(LACI), ada = await laci.match(kunci(k)); if (ada) return ada; const b = await fetch(dasar + k); if (b.status === 200) laci.put(kunci(k), b.clone()).catch(() => {}); return b; })());
 });
