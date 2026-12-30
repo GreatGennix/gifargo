@@ -18,6 +18,8 @@ Dashboard harian pribadi: kota yang tumbuh dari tugas dan mimpi, satu tugas seti
 | `uang-data.js`, `uang.js` | Keuangan pilihan: catatan satu kalimat, kantong, anggaran, laporan, dan rank F sampai BEYOND. Transaksi tersimpan per hari di `h.uang` |
 | `papan.js` | Papan Buletin: susunan Hari Ini dan stikernya, diseret, disembunyikan, atau dijadikan separuh. Tersimpan di `profil.papan` |
 | `dream.js` | Pop-up Dream: jenis impian, alasan, link wishlist, dan tabungannya |
+| `rencana.js` | Panah kaca di Hari Ini, halaman rencana hari berikutnya, dan kabar dari warga |
+| `warga.js` | Pesta warga saat satu tugas selesai: sembilan jenis barang dan lima sorakan |
 | `lencana.js` | Lencana rank berlapis dengan aura, tangga rank, dan tampilan dari dekat |
 | `bidang.js` | Rank dan kemampuan delapan bidang, dan tiga cara menaikkannya |
 | `latih-data.js`, `latih.js` | Kalori, protein, dan jadwal latihan untuk cutting, maintenance, dan bulking, beserta sumber penelitiannya |
@@ -39,9 +41,10 @@ Dashboard harian pribadi: kota yang tumbuh dari tugas dan mimpi, satu tugas seti
 | `alat/kartu.py`, `alat/kartu2.py`, `alat/hadiah.py`, `alat/es.py` | Merender 50 kartu pertama, bungkus dan ikon hadiah, dan 28 tahap es mencair |
 | `alat/tubuh.py`, `alat/poster.py`, `alat/langit_kota.py`, `alat/kidung.py` | Model tubuh dari data MakeHuman (CC0), dua poster campaign, garis langit tiga kota, dan dua lagu abad pertengahan |
 | `alat/kartu3.py`, `alat/kartu3/` | Menggambar 40 kartu bergaya cerita dari kode (SVG lewat Chrome), berlapis untuk Epic ke atas, lalu menyusun lembar kecil 90 kartu |
+| `alat/beri.py`, `alat/warga.py` | Merender barang untuk warga dan memotret pose sorak semua skin |
 | `alat/lencana_rank.py` | Memotong sembilan lencana rank dari gambar aslinya, memisahkan hurufnya, dan membuat auranya |
 | `alat/potret.py` | Memotret skin, hiasan, dan ikon aplikasi, lewat `uji3d.html` |
-| `uji/mesin.js`, `uji/pakai.py`, `uji/versi5.py`, `uji/fitur.py`, `uji/kartu.py`, `uji/uang.js`, `uji/penuh.py`, `uji/bahasa.py` | Tes hitungan, pemakaian, fitur versi 5, fitur baru, 90 kartu dan hadiah Penuh, keuangan, lencana dan Full Unlocked, dan pemeriksa terjemahan |
+| `uji/mesin.js`, `uji/pakai.py`, `uji/versi5.py`, `uji/fitur.py`, `uji/kartu.py`, `uji/uang.js`, `uji/penuh.py`, `uji/rencana.py`, `uji/bahasa.py` | Tes hitungan, pemakaian, fitur versi 5, fitur baru, 90 kartu dan hadiah Penuh, keuangan, lencana dan Full Unlocked, rencana besok dan pesta warga, dan pemeriksa terjemahan |
 
 Data badan, tugas, dan rekaman suara tidak pernah masuk ke folder ini.
 

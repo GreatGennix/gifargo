@@ -961,6 +961,51 @@ Rank berikutnya = Next rank
 Rankmu sekarang = Your rank now
 Sudah kamu lewati = Already behind you
 Masih rahasia = Still a secret
+Rencana besok = Plan for tomorrow
+Besok = Tomorrow
+Batal = Cancel
+Kembali ke hari ini = Back to today
+Masih kosong = Still empty
+Terlalu padat. Sisakan ruang untuk istirahat. = Too packed. Leave some room to rest.
+Isi pelan-pelan, mulai dari yang paling penting. = Fill it slowly, starting with what matters most.
+Belum beres hari ini = Not done today
+Semua = All
+Daftar = List
+Jalannya hari = How the day flows
+Tambah = Add
+Bebas = Any time
+Tulis: rapat jam 3 = Write: meeting at 3
+Tulis satu hal yang paling penting dulu. Sisanya boleh menyusul. = Write the single most important thing first. The rest can follow.
+Lima sorakan warga = Five ways the town cheers
+Lompat bareng = Jump together
+Ombak stadion = Stadium wave
+Joget bareng = Dance together
+Lempar pahlawan = Toss the hero
+Tari melingkar = Circle dance
+Semua beres. Kota berpesta = All done. The town is celebrating
+Warga makan enak hari ini = The town eats well today
+Dapur warga terisi lagi = Kitchens are full again
+Warga kebagian rezeki = Everyone gets a share
+Anak-anak dapat mainan baru = The kids get new toys
+Warga dapat buku baru = The town gets new books
+Warga saling berbagi kado = Neighbors are sharing gifts
+Warga dapat minuman hangat = Warm drinks for everyone
+Kota jadi lebih terang = The town grows brighter
+Taman warga berbunga = The town garden is in bloom
+Hore! = Hooray!
+Makasih! = Thank you!
+Asyik! = Awesome!
+Hebat! = Amazing!
+Yey! = Yay!
+Enak! = Yummy!
+Kenyang! = So full!
+Rezeki! = Lucky us!
+Main, yuk! = Let's play!
+Baca, yuk! = Let's read!
+Buatku? = For me?
+Hangat! = So warm!
+Terang! = So bright!
+Harum! = Smells nice!
 125 malam, 125 julukan = 125 nights, 125 titles
 Setiap malam, sesudah harimu selesai, kamu menjawab satu pertanyaan: apakah aku bersih hari ini? Apinya membesar, warnanya berganti tiap 10 hari, dan setiap hari punya julukan sendiri. Tiap 10 hari beruntun kamu juga naik satu rank. = Every night, once your day is done, you answer one question: was I clean today? The flame grows, its color changes every 10 days, and each day has its own title. Every 10 days in a row you also go up one rank.
 Mau bersih dari apa? Boleh dikosongkan. = What do you want to be clean from? You can leave it blank.
@@ -1585,6 +1630,10 @@ const SAMA_EN = 'GIFARGO|Campaign|Rank|Bank|E-wallet|Freelance|Bonus|Protein|Whe
 // kalimat yang memuat angka atau nama. $1 apa adanya, {1} ikut diterjemahkan
 const EN_RUPA = {mood: {berat: 'rough', lesu: 'low', biasa: 'normal', baik: 'good', bersinar: 'glowing'}}, sEN = (n, a, b = a + 's') => `${n} ${+String(n).replace(/\D/g, '') === 1 ? a : b}`, kecilEN = (s) => s ? s[0].toLowerCase() + s.slice(1) : s;
 const POLA_EN = [
+  // rencana hari berikutnya dan kabar warga
+  [/^Rencana (Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)$/, 'Plan for {1}'], [/^Rencana (besok|senin|selasa|rabu|kamis|jumat|sabtu|minggu)$/, (m, t) => `Plan for ${m[1] === 'besok' ? 'tomorrow' : t(m[1][0].toUpperCase() + m[1].slice(1))}`], [/^(\d+) rencana$/, (m) => sEN(m[1], 'plan')], [/^(\d+) rencana belum punya jam\.$/, (m) => `${sEN(m[1], 'plan')} without a time.`], [/^dan (\d+) lagi$/, 'and $1 more'],
+  [/^terisi dari (.+) waktu bangunmu$/, (m, t) => `filled out of ${t(m[1])} awake`], [/^Atur besok, (Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu) (.+)$/, 'Plan tomorrow, {1} $2'], [/^Atur (Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu), (.+)$/, 'Plan {1}, $2'], [/^Besok, (\d+ \S+ \d{4})$/, 'Tomorrow, $1'], [/^Hari (Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu) saja$/, 'Only {1}'], [/^Isi jam (.+)$/, 'Fill $1'], [/^Kebaikanmu yang ke-([\d.,]+)$/, 'Your good deed no. $1'],
+  [/^(Pindahkan semua|Pindahkan .+) ke (besok|senin|selasa|rabu|kamis|jumat|sabtu|minggu)$/, (m, t) => `Move ${m[1] === 'Pindahkan semua' ? 'all' : m[1].slice(10)} to ${m[2] === 'besok' ? 'tomorrow' : t(m[2][0].toUpperCase() + m[2].slice(1))}`], [/^(\d+) tugas pindah ke (besok|senin|selasa|rabu|kamis|jumat|sabtu|minggu)$/, (m, t) => `${sEN(m[1], 'task')} moved to ${m[2] === 'besok' ? 'tomorrow' : t(m[2][0].toUpperCase() + m[2].slice(1))}`], [/^"(.+)" pindah ke (senin|selasa|rabu|kamis|jumat|sabtu|minggu)$/, (m, t) => `"${m[1]}" moved to ${t(m[2][0].toUpperCase() + m[2].slice(1))}`], [/^"(.+)" libur hari (Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)$/, '"$1" is off on {2}'], [/^(.+), kebiasaan$/, (m, t) => `${t(m[1])}, habit`],
   // uang, papan, kartu hidup, rank bidang, dan program latihan
   [/^Lihat lencana rank ([A-Z]+) dari dekat$/, 'See the rank $1 badge up close'], [/^Mulai dari ([\d.,]+) poin$/, 'Starts at $1 points'], [/^Mulai dari skor ([\d.,]+)$/, 'Starts at a score of $1'], [/^Rank ([A-Z]+), (.+), belum terbuka$/, (m, t) => `Rank ${m[1]}, ${t(m[2])}, still locked`], [/^Rank ([A-Z]+), (.+)$/, (m, t) => `Rank ${m[1]}, ${t(m[2])}`],
   [/^Rp\s-?[\d.,]+\s?[KMBT]?$/, (m) => m[0]], [/^-?[\d.,]+[KMBT]$/, (m) => m[0]], [/^([A-Z]|SS|BEYOND)$/, (m) => m[0]], [/^Keluar hari ini (Rp\s.+)$/, 'Spent today $1'], [/^Keluar (Rp\s.+)$/, 'Out $1'], [/^Masuk (Rp\s.+)$/, 'In $1'], [/^Kekayaan bersih (Rp\s.+), utang (Rp\s.+)$/, 'Net worth $1, debt $2'], [/^Kekayaan bersih (Rp\s.+)$/, 'Net worth $1'], [/^(Rp\s.+) dari (Rp\s.+)$/, '$1 of $2'], [/^Buka keuangan\. Total (Rp\s.+)$/, 'Open money. Total $1'], [/^Sisa (Rp\s.+?)\.?$/, '$1 left'], [/^Lewat (Rp\s.+)$/, 'Over by $1'], [/^Belum kembali (Rp\s.+)$/, '$1 not returned yet'], [/^bulan lalu (Rp\s.+)$/, 'last month $1'], [/^Rata-rata (Rp\s.+)$/, 'Average $1'], [/^(.+): (Rp\s.+)$/, (m, t) => `${t(m[1])}: ${m[2]}`],

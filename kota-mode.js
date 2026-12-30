@@ -18,13 +18,15 @@ function dlgSuasana() {
   <ol class="suJ">${J.map((x) => { const on = m >= x.a && m < x.b; return `<li class="${on ? 'on' : m >= x.b ? 'lewat' : ''}"><span class="suI">${ik(IK_S[x.j])}</span><div><b>${x.n}</b><small>${x.s}</small></div><em>${x.a <= 0 && x.b >= 1440 ? 'Seharian' : `${jamR(x.a)} sampai ${jamR(x.b)}`}</em></li>`; }).join('')}</ol>
   ${besok ? `<p class="ket suN">Hari nasional berikutnya: ${besok[1].n}, ${tglPanjang(besok[0]).replace(/ \d{4}$/, '')}.</p>` : ''}
   <div class="suK"><b>Mau lihat yang lain sekarang?</b>${geserK('sua', COBA_S.map((x, i) => tbl('suaCoba', `${ik(x[0])}${x[1]}`, `data-n="${i}"`, 'cp')).join(''), 'dua')}</div>
+  <div class="suK"><b>Lima sorakan warga</b>${geserK('srk', SORAK.map(([, n], i) => tbl('sorakCoba', n, `data-n="${i}"`, 'cp')).join(''), 'dua')}</div>
   <label class="skl2 suS"><input type="checkbox" id="suaBunyi" data-a="suaBunyi" ${S.profil.suaBunyi ? 'checked' : ''}><i></i><span>Bunyi suasana: hujan, jangkrik, burung, dan kotak musik karnaval</span></label>`);
 }
 // cahaya kecil terbang dari kotak yang disentuh ke tempat hiasannya mendarat
-function kilat(x0, y0, warna) {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; setTimeout(() => {
-    const q = LANSKAP.sasaran(); if (!q || !document.querySelector('.rumah .kota')) return; const o = document.createElement('i'); o.className = 'klt'; o.setAttribute('aria-hidden', 'true'); if (warna) o.style.setProperty('--w', warna); o.innerHTML = '<i></i><i></i><i></i><i></i>'; document.body.append(o); const n = 26, dx = q.x - x0, dy = q.y - y0, L = Math.min(150, 60 + Math.abs(dx) * .18), t0 = performance.now(), D = 620, P = [];
-    const jln = (t) => { const u = Math.min(1, (t - t0) / D), k = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, x = x0 + dx * k, y = y0 + dy * k - Math.sin(k * Math.PI) * L; P.unshift([x, y]); P.length = Math.min(P.length, 14); o.style.transform = `translate(${x}px, ${y}px) scale(${1.15 - .45 * u})`; [...o.children].forEach((c, i) => { const p = P[Math.min(P.length - 1, (i + 1) * 3)]; c.style.transform = `translate(${p[0] - x}px, ${p[1] - y}px) scale(${.8 - i * .16})`; }); if (u < 1) requestAnimationFrame(jln); else { o.remove(); LANSKAP.percik(q.g); LANSKAP.sorak(1); BUNYI.main('pling'); } }; requestAnimationFrame(jln);
+// o: barang untuk warga. Pestanya dimulai saat cahayanya mendarat
+function kilat(x0, y0, warna, o2) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { if (o2) LANSKAP.beri(o2); return; } setTimeout(() => {
+    const q = o2 ? LANSKAP.pesta() : LANSKAP.sasaran(); if (!q || !document.querySelector('.rumah .kota')) { if (o2) LANSKAP.beri(o2); return; } const o = document.createElement('i'); o.className = 'klt'; o.setAttribute('aria-hidden', 'true'); if (warna) o.style.setProperty('--w', warna); o.innerHTML = '<i></i><i></i><i></i><i></i>'; document.body.append(o); const n = 26, dx = q.x - x0, dy = q.y - y0, L = Math.min(150, 60 + Math.abs(dx) * .18), t0 = performance.now(), D = 620, P = [];
+    const jln = (t) => { const u = Math.min(1, (t - t0) / D), k = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, x = x0 + dx * k, y = y0 + dy * k - Math.sin(k * Math.PI) * L; P.unshift([x, y]); P.length = Math.min(P.length, 14); o.style.transform = `translate(${x}px, ${y}px) scale(${1.15 - .45 * u})`; [...o.children].forEach((c, i) => { const p = P[Math.min(P.length - 1, (i + 1) * 3)]; c.style.transform = `translate(${p[0] - x}px, ${p[1] - y}px) scale(${.8 - i * .16})`; }); if (u < 1) requestAnimationFrame(jln); else { o.remove(); LANSKAP.percik(q.g); LANSKAP.sorak(1); BUNYI.main('pling'); if (o2) LANSKAP.beri(o2); } }; requestAnimationFrame(jln);
   }, 40);
 }
 // ---------- bunyi suasana ----------
