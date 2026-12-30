@@ -951,8 +951,16 @@ Sudah kamu raih. = You earned this.
 dari 90 kartu sudah kamu temukan = of 90 cards found
 Peluang = Odds
 Belum ditemukan = Not found yet
-Terlihat karena mode penjelajah = Visible because of explorer mode
+Terlihat karena Full Unlocked = Visible because of Full Unlocked
 Penjelajah = Explorer
+Semua terbuka. Progres aslimu tidak berubah = Everything is open. Your real progress has not changed
+Kembali ke progres aslimu = Back to your real progress
+Sembilan rank = Nine ranks
+Rank sebelumnya = Previous rank
+Rank berikutnya = Next rank
+Rankmu sekarang = Your rank now
+Sudah kamu lewati = Already behind you
+Masih rahasia = Still a secret
 125 malam, 125 julukan = 125 nights, 125 titles
 Setiap malam, sesudah harimu selesai, kamu menjawab satu pertanyaan: apakah aku bersih hari ini? Apinya membesar, warnanya berganti tiap 10 hari, dan setiap hari punya julukan sendiri. Tiap 10 hari beruntun kamu juga naik satu rank. = Every night, once your day is done, you answer one question: was I clean today? The flame grows, its color changes every 10 days, and each day has its own title. Every 10 days in a row you also go up one rank.
 Mau bersih dari apa? Boleh dikosongkan. = What do you want to be clean from? You can leave it blank.
@@ -1578,6 +1586,7 @@ const SAMA_EN = 'GIFARGO|Campaign|Rank|Bank|E-wallet|Freelance|Bonus|Protein|Whe
 const EN_RUPA = {mood: {berat: 'rough', lesu: 'low', biasa: 'normal', baik: 'good', bersinar: 'glowing'}}, sEN = (n, a, b = a + 's') => `${n} ${+String(n).replace(/\D/g, '') === 1 ? a : b}`, kecilEN = (s) => s ? s[0].toLowerCase() + s.slice(1) : s;
 const POLA_EN = [
   // uang, papan, kartu hidup, rank bidang, dan program latihan
+  [/^Lihat lencana rank ([A-Z]+) dari dekat$/, 'See the rank $1 badge up close'], [/^Mulai dari ([\d.,]+) poin$/, 'Starts at $1 points'], [/^Mulai dari skor ([\d.,]+)$/, 'Starts at a score of $1'], [/^Rank ([A-Z]+), (.+), belum terbuka$/, (m, t) => `Rank ${m[1]}, ${t(m[2])}, still locked`], [/^Rank ([A-Z]+), (.+)$/, (m, t) => `Rank ${m[1]}, ${t(m[2])}`],
   [/^Rp\s-?[\d.,]+\s?[KMBT]?$/, (m) => m[0]], [/^-?[\d.,]+[KMBT]$/, (m) => m[0]], [/^([A-Z]|SS|BEYOND)$/, (m) => m[0]], [/^Keluar hari ini (Rp\s.+)$/, 'Spent today $1'], [/^Keluar (Rp\s.+)$/, 'Out $1'], [/^Masuk (Rp\s.+)$/, 'In $1'], [/^Kekayaan bersih (Rp\s.+), utang (Rp\s.+)$/, 'Net worth $1, debt $2'], [/^Kekayaan bersih (Rp\s.+)$/, 'Net worth $1'], [/^(Rp\s.+) dari (Rp\s.+)$/, '$1 of $2'], [/^Buka keuangan\. Total (Rp\s.+)$/, 'Open money. Total $1'], [/^Sisa (Rp\s.+?)\.?$/, '$1 left'], [/^Lewat (Rp\s.+)$/, 'Over by $1'], [/^Belum kembali (Rp\s.+)$/, '$1 not returned yet'], [/^bulan lalu (Rp\s.+)$/, 'last month $1'], [/^Rata-rata (Rp\s.+)$/, 'Average $1'], [/^(.+): (Rp\s.+)$/, (m, t) => `${t(m[1])}: ${m[2]}`],
   [/^(Rp\s.+) per hari\.?$/, '$1 per day'], [/^Masih bisa (Rp\s.+) per hari\.$/, 'You can still spend $1 per day.'], [/^, keluar$/, ', out'], [/^(\d+) catatan$/, (m) => sEN(m[1], 'note')], [/^Lihat semua (\d+)$/, 'See all $1'], [/^Belum ada catatan di (.+)\. Tulis satu di atas\.$/, (m, t) => `No notes for ${t(m[1][0].toUpperCase() + m[1].slice(1)).toLowerCase()} yet. Write one above.`],
   [/^Anggaran (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)$/, (m, t) => `${t(m[1])} budget`], [/^Pekan (\d+) (\S+)$/, 'Week of $1 $2'], [/^(\d+ [A-Z]\S+) sampai (\d+ [A-Z]\S+)$/, '$1 to $2'], [/^Rank ([A-Z]+)$/, 'Rank $1'], [/^Rank ([A-Z]+), (.+)$/, (m, t) => `Rank ${m[1]}, ${t(m[2])}`], [/^([A-Z]+) (Broke|Survivor|Struggling|Stable|Comfortable|Wealthy|Rich|Elite|Transcendent)$/, (m) => m[0]],
