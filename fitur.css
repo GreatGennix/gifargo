@@ -120,3 +120,4 @@ main > .pz, main > .utama { animation: none; } .pb { animation: hadir .5s both c
 
 .jnS { container-type: inline-size; } .jnK h3 { font-size: clamp(17px, 8.6cqw, 23px); } .jnU { flex-wrap: wrap; gap: 2px 12px; } @container (max-width: 270px) { .jnK { grid-template-columns: 66px minmax(0, 1fr); gap: 11px; } .jnK .lbg { width: 66px; } }
 @media (max-width: 759px) { .papan .cth + .pz .awal > .rumah:not(.besar) .pita { inset: 14px 14px auto 16px; } }
+@media (max-width: 759px) { .rumah > .rmT { bottom: 60px; } }
