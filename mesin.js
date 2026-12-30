@@ -70,6 +70,7 @@ function xpHari(h, p) {
   if (v.airOk) b.tubuh += 15;
   b.tubuh += Math.min(24, Math.floor((h.langkah || 0) / 1000) * 2);
   if (h.tidur) b.tubuh += 5;
+  if (h.uang && typeof xpUangHari === 'function') b.finansial += xpUangHari(h);
   if (h.mood) bonus += 5;
   if (h.bersih) bonus += 15;
   const kb = (h.tugas || []).filter((t) => t.rid); if (kb.length > 2 && kb.every((t) => t.ok)) bonus += 20;
@@ -99,6 +100,7 @@ function karakter(semua, p) {
   const b = nolBidang(); let xp = 0;
   Object.values(semua).forEach((h) => { const x = xpHari(h, p); xp += x.total; for (const k in b) b[k] += x.b[k]; });
   (p.mimpi || []).forEach((m) => { if (m.ok) { xp += XP_MIMPI; b[m.kat in b ? m.kat : 'karya'] += XP_MIMPI; } });
+  if (p.uang && typeof xpUangCapai === 'function') { const u = xpUangCapai(p.uang); xp += u; b.finansial += u; }
   const L = levelDari(xp); return {xp, ...L, wujud: wujudDari(L.lv), b};
 }
 
@@ -170,7 +172,7 @@ function rekap(semua, p, kini) {
 // ---------- tugas ----------
 const idBaru = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const cocokRutin = (r, tgl) => r.hari.includes(hariKe(tgl)) && !(r.mulai && tgl < r.mulai);
-const dariRutin = (r) => ({id: idBaru(), rid: r.id, n: r.n, kat: r.kat, jam: r.jam || '', menit: r.menit || 25, ok: false});
+const dariRutin = (r) => ({id: idBaru(), rid: r.id, n: r.n, kat: r.kat, jam: r.jam || '', menit: r.menit || 25, ok: false, ...(r.cek ? {cat: {t: r.ct || '', cek: r.cek.map((n, i) => ({i: 'c' + i, n, ok: false}))}} : {})});
 // tugas pada satu tanggal, ditambah rutinitas yang belum dituliskan ke hari itu
 function tugasHari(semua, p, tgl, kini) {
   const h = semua[tgl] || {}, t = [...(h.tugas || [])];
