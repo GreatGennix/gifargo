@@ -28,11 +28,13 @@ function cekNaik() {
   if (h && !h.raya && !h.istirahat && nilaiHari(h, p).p >= .8 && (h.tugas || []).length) { h.raya = true; if (!S.contoh) SIMPAN.tulis('h-' + t, h); raya({j: 'hijau'}); }
   if (c.lv > (p.lvl || 1)) { const a = wujudDari(p.lvl || 1); p.lvl = c.lv; simpan = true; raya({j: 'naik', lv: c.lv, baru: c.wujud > a ? c.wujud : null}); if (c.wujud > a && !(p.gaya || {}).skin) setTimeout(() => gerak('putar'), 900); }
   if (cekRankB(c)) simpan = true;
-  const r = rekap(S.hari, p, t), punya = p.medali || (p.medali = []); MEDALI.forEach((m) => { if (!punya.includes(m.id) && m.v(r) >= m.t) { punya.push(m.id); simpan = true; if (!S.tahanRaya) setTimeout(() => pling(`Medali baru: ${m.n}`, m.d, `<img src="img/medali/${m.id}.webp" alt="">`, {lama: 3400}), antreRaya.length || sedangRaya ? 5200 : 900); } });
+  const r = rekap(S.hari, p, t), punya = p.medali || (p.medali = []); MEDALI.forEach((m) => { if (!punya.includes(m.id) && m.v(r) >= m.t) { punya.push(m.id); simpan = true; if (!S.tahanRaya) setelahPesta(() => pling(`Medali baru: ${m.n}`, m.d, `<img src="img/medali/${m.id}.webp" alt="">`, {lama: 3400}), antreRaya.length || sedangRaya ? 5200 : 1300); } });
   // skin dari medali dan hari bersih dirayakan sekali. Skin level sudah ikut perayaan naik level
   const j = S.jelajah; S.jelajah = false; const K = kunciKu(); S.jelajah = j; const ada = SKIN.filter((s) => !s.s.lv && K.skin(s.s)).map((s) => s.id); if (!p.buka) { p.buka = ada; if (ada.length) simpan = true; } else ada.forEach((id) => { if (!p.buka.includes(id)) { p.buka.push(id); simpan = true; const s = SKIN.find((x) => x.id === id).s; if (s.kartu === undefined && !s.camp) raya({j: 'skin', id}); } });
   if (simpan && !S.contoh) SIMPAN.tulis('profil', p);
 }
+// pop-up kecil menunggu warga selesai bersorak dan pop-up sebelumnya pergi, jadi tidak ada yang tertutup atau terlewat
+const setelahPesta = (f, tunda = 1300) => setTimeout(function cek() { if (LANSKAP.warga.aktif || S.pling) setTimeout(cek, 250); else f(); }, tunda);
 const gerak = (n) => { if (window.TOKOH) TOKOH.aksi(n); if (/lompat|tinju|menari/.test(n)) LANSKAP.sorak(n === 'menari' ? 3 : 1.3); }, getar = (x) => { if (S.profil.efek !== false && navigator.vibrate) try { navigator.vibrate(x); } catch {} };
 // pantulan jeli: memipih, melar, lalu tenang
 const kenyal = (el, k = 1, delay = 0, dx = 0) => { if (!el || !el.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const s = (a, b, x = 0) => ({transform: `translateX(${x * dx}px) scale(${1 + a * k}, ${1 + b * k})`}); el.animate([{...s(.05, -.13), offset: 0}, {...s(.15, -.17, 1), offset: .13}, {...s(-.11, .15, .4), offset: .32}, {...s(.075, -.08, -.3), offset: .5}, {...s(-.04, .045), offset: .67}, {...s(.018, -.02), offset: .83}, {...s(0, 0), offset: 1}], {duration: 720, delay, easing: 'ease-out'}); };

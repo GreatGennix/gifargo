@@ -176,3 +176,4 @@ main > .pz, main > .utama { animation: none; } .pb { animation: hadir .5s both c
 @media (max-width: 759px) { .kcP { top: 66%; } .kcP.maju { right: 12px; } .kcP.mundur { left: 12px; } .wrgK { left: 12px; bottom: 11px; } .rncH .jhP { height: 100%; } .rncH .tgL { max-height: 318px; } .rncH .jhG { height: 330px; flex: none; } .rcn { align-items: center; } .rcn h2 { margin: 2px 0 9px; } .rcB { margin-bottom: 8px; height: 8px; } .bwK { padding: 15px 14px 10px 17px; } }
 .kcL { height: 0; } .kcL .kcP { position: fixed; top: 50%; right: 14px; }
 .rnc > .kota::after { background: linear-gradient(rgba(24,20,58,.56), rgba(24,20,58,.22) 34%, transparent 56%); }
+.adaW > .rmT { opacity: 0; pointer-events: none; transition: opacity .3s; }
