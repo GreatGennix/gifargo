@@ -1,9 +1,9 @@
 // LEMARI: memilih skin, warna api, hiasan kepala, punggung, dan aura. Skin terbuka lewat level, medali, atau hari bersih.
 // Mode penjelajah membuka semuanya, dan hanya muncul untuk pemilik aplikasi (lihat SIMPAN.pemilik).
 const bolehJelajah = () => !!(S.pemilik && S.jelajah);
-const syaratTeks = (s) => s.kartu !== undefined ? `Kartu ${KARTU[s.kartu].n}` : s.camp ? CAMP[s.camp].n : s.lv ? `Level ${s.lv}` : s.bersih ? `${s.bersih} hari bersih` : `Medali ${(MEDALI.find((m) => m.id === s.medali) || {}).n}`;
-const syaratPendek = (s) => s.kartu !== undefined ? `Kartu ${TINGKAT[TK_KARTU[s.kartu]].n}` : s.camp ? 'Campaign' : syaratTeks(s);
-function kunciKu() { const p = S.profil, lv = karakter(S.hari, p).lv, br = hitungBersih(S.hari, p, tglKini(), 0).terbaik, md = p.medali || [], j = bolehJelajah(), P = koleksi(S.hari); return {lv, wujud: wujudDari(lv), skin: (s) => j || (s.kartu !== undefined ? !!P[s.kartu] : s.camp ? !!((p.camp || {})[s.camp] || {}).selesai : s.lv ? lv >= s.lv : s.bersih ? br >= s.bersih : md.includes(s.medali)), hias: (n) => j || (typeof n === 'object' ? (n.kartu !== undefined ? !!P[n.kartu] : !!((p.camp || {})[n.camp] || {}).selesai) : lv >= n)}; }
+const syaratTeks = (s) => s.kartu !== undefined ? `Kartu ${KARTU[s.kartu].n}` : s.penuh ? `${CAMP[s.camp].n}, level Penuh` : s.camp ? CAMP[s.camp].n : s.lv ? `Level ${s.lv}` : s.bersih ? `${s.bersih} hari bersih` : `Medali ${(MEDALI.find((m) => m.id === s.medali) || {}).n}`;
+const syaratPendek = (s) => s.kartu !== undefined ? `Kartu ${TINGKAT[TK_KARTU[s.kartu]].n}` : s.penuh ? 'Level Penuh' : s.camp ? 'Campaign' : syaratTeks(s);
+function kunciKu() { const p = S.profil, lv = karakter(S.hari, p).lv, br = hitungBersih(S.hari, p, tglKini(), 0).terbaik, md = p.medali || [], j = bolehJelajah(), P = koleksi(S.hari); return {lv, wujud: wujudDari(lv), skin: (s) => j || (s.kartu !== undefined ? !!P[s.kartu] : s.camp ? sudahCamp(s) : s.lv ? lv >= s.lv : s.bersih ? br >= s.bersih : md.includes(s.medali)), hias: (n) => j || (typeof n === 'object' ? (n.kartu !== undefined ? !!P[n.kartu] : sudahCamp(n)) : lv >= n)}; }
 // gaya yang sedang dipakai. Barang yang terkunci lagi (mode penjelajah dimatikan) kembali ke bawaan.
 function gayaKu(K = kunciKu()) {
   const g = {...(S.profil.gaya || {})}, s = SKIN.find((x) => x.id === g.skin); if (s && !K.skin(s.s)) return gayaPakai({}, K.wujud);

@@ -52,5 +52,5 @@ const lFokus = () => {
    <canvas class="esK" width="10" height="10" aria-hidden="true"></canvas>
    <div class="fkB"><h2>${f.habis ? 'Waktunya habis' : e(f.n)}</h2><p>${f.habis ? `Esnya sudah mencair, dan ${Math.round(f.total / 60)} menitmu terpakai penuh.` : f.jalan ? 'Satu hal saja, sampai esnya mencair.' : 'Dijeda. Esnya ikut berhenti mencair.'}</p>
    <div class="aksi">${f.habis ? '' : tbl('fokusJeda', `${ik(f.jalan ? 'jeda' : 'main')}${f.jalan ? 'Jeda' : 'Lanjut'}`, '', 'tb')}${tbl('fokusTambah', '+ 5 menit', '', 'tb')}${tbl('musik', ik(MUSIK.main ? 'jeda' : 'musik'), `aria-label="${MUSIK.main ? 'Matikan musik' : 'Nyalakan musik'}"`, 'bl' + (MUSIK.main ? ' hidup' : '') + (MUSIK.memuat ? ' muat' : ''))}</div>
-   <div class="aksi fkU">${tbl('fokusUsai', 'Keluar', 'data-ok="0"', 'tb')}${f.id ? tbl('fokusUsai', `${ik('cek')}Tugas selesai`, 'data-ok="1"', 'tb gelap') : ''}</div></div></div>`;
+   <div class="aksi fkU">${tbl('fokusUsai', 'Keluar fokus', 'data-ok="0"', 'tb')}${f.id ? tbl('fokusUsai', `${ik('cek')}Tugas selesai`, 'data-ok="1"', 'tb gelap') : ''}</div></div></div>`;
 };

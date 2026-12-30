@@ -8,6 +8,7 @@
 [data-tema=aurora] { --a: #1C6A86; --b: #0B3350; --c: #051C30; --x: #9DF5D8; --g: #7C8CFF; --xt: #04241F; --sub: rgba(226,250,248,.78); }
 [data-tema=laut] { --a: #1E56B4; --b: #0B2C6C; --c: #061540; --x: #A4DCFF; --g: #8A7CFF; --xt: #06183C; --sub: rgba(228,240,255,.78); }
 [data-tema=sakura] { --a: #B24A86; --b: #5E2458; --c: #34123A; --x: #FFC9DA; --g: #FF9A8A; --xt: #40122E; --sub: rgba(255,238,246,.80); }
+[data-tema=kabin] { --a: #9A4A2A; --b: #4A2220; --c: #23100F; --x: #FFD6A0; --g: #FF8F4A; --xt: #3A1A0A; --sub: rgba(255,240,224,.80); }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--c); -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; color: var(--ink); font: 400 15.5px/1.5 "GF Archivo", "Segoe UI", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }

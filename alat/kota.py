@@ -539,8 +539,39 @@ def mon_otak():   # tumpukan buku raksasa dengan otak bercahaya di puncaknya
     for i,(w,d,h,c,a) in enumerate(((1.30,.92,.22,'#B9453A',.10),(1.16,.84,.20,'#2F6FA8',-.16),(1.04,.78,.22,'#E2A63B',.12),(.90,.70,.18,'#3F8F6A',-.08))):
         geser(0,0,z,math.degrees(a)); kotak((0,0,h/2),(w-.05,d-.04,h-.05),'#FFF8EA',.01); [kotak((0,0,q),(w,d,.028),c,.012) for q in (.014,h-.014)]; bola((0,0,0),.001,c,6); tabung((-w/2+.01,0,h/2),h/2,d,c,s=16,rot=(pi/2,0,0),b=.005); kotak((.12,-d/2-.001,h/2),(.30,.012,.012),'#E6D6B8',0); lepas(); z+=h
     n=10; [bola((s*(.02+.14*math.sin(t)*1.0+.06*math.cos(u)),.17*math.cos(t)*1.35,z+.22+.21*math.sin(t)*math.sin(u)+.02),(.085,.085,.080),mat('#FF9EC4',.45,malam=('#FF7AB8',1.6,.5)),12) for s in (-1,1) for t in [.25+k*.53 for k in range(6)] for u in [-.6+q*.62 for q in range(6)]]; bola((0,0,z+.20),(.19,.24,.17),mat('#F27AAE',.5,malam=('#FF7AB8',1.6,.4)),20); [bola((math.cos(a)*(.46+.05*(k%2)),math.sin(a)*.40,z+.30+.18*math.sin(a*2.2)),.026,mat('#FFF3D0',.4,malam=('#8FE8FF',12,2)),10) for k,a in enumerate([j*2*pi/12 for j in range(12)])]; [tabung((s*1.0,-.30,.32),.025,.56,'#F2C04A',s=8,b=0) for s in (-1,1)]; [bola((s*1.0,-.30,.64),.065,mat('#FFF3D0',.4,malam=('#FFD27A',12,.6)),12) for s in (-1,1)]
+def alur(P,R,m,res=5):   # sulur meruncing mengikuti garis
+    c=bpy.data.curves.new('c','CURVE'); c.dimensions='3D'; c.bevel_depth=1; c.bevel_resolution=res; c.use_fill_caps=True; q=c.splines.new('POLY'); q.points.add(len(P)-1); q.use_smooth=True
+    for i,(p,r) in enumerate(zip(P,R)): q.points[i].co=(*p,1); q.points[i].radius=r
+    o=bpy.data.objects.new('c',c); sc.collection.objects.link(o); return taruh(tambah(o,m))
+@benda((-1.45,1.45,-.62,2.95),0)
+def mon_ombak():   # ombak raksasa yang membeku memeluk bulan purnama, hadiah 30 Hari Ditempa di level Penuh
+    E=mat('#F6D27A',.22,m=1,malam=('#FFC860',1.4,.10)); BT=['#1B2450','#26326A']
+    [tabung((0,0,z),q,h,BT[i%2],s=48,b=.03) for i,(z,q,h) in enumerate(((.07,1.16,.14),(.19,.98,.12)))]; [cincin((0,0,z),q,.022,E) for z,q in ((.14,1.15),(.255,.975))]; tabung((0,0,.262),.90,.03,mat('#38C8E8',.08,cc=1,malam=('#2AD0FF',3.2,.55)),s=48,b=0)
+    [bola((math.cos(a)*1.07,math.sin(a)*1.07,.17),.040,mat('#CFFBFF',.3,malam=('#7AF0FF',9,1.6)),12) for a in [k*2*pi/16 for k in range(16)]]
+    # tubuh ombak: sulur-sulur yang menggulung ke arah bulan
+    ks,kz=.18,1.52; W=['#0E2F8A','#1550B8','#1E7ADC','#36A6F0','#6CD6F6','#B4F4FA']
+    def garis_(o,yy,ek):
+        P=[];R=[]; n=46
+        for i in range(n):
+            t=i/(n-1); a=math.radians(250-ek*t); q=(1.18-o)*(1-.36*t**1.5)+.10*(1-t)**3; x=ks+math.cos(a)*q*(1.02 if t>.2 else 1.02); z=kz+math.sin(a)*q*1.02
+            if t<.16: u=(.16-t)/.16; x-=u*u*.34; z=max(.24,z-u*.05)
+            P.append((x,yy*(1-.55*t),z)); R.append(max(.006,(.150 if o<.32 else .125)*(1-t**2.2)*(.72+.5*math.sin(pi*min(1,t*1.3)))))
+        return P,R
+    for k,o in enumerate((0,.11,.22,.33,.43,.52)):
+        for j,yy in enumerate((-.30,-.10,.12,.32)): P,R=garis_(o,yy*(1-.10*k),252-k*9+j*5); alur(P,R,mat(W[k],.14,cc=1,malam=(W[min(5,k+1)],.75+.32*k,.10+.05*k)))
+    # buih di bibir ombak, dan cakar air di ujungnya
+    BU=mat('#FFFFFF',.35,cc=.4,malam=('#C8FAFF',2.6,.30)); r=random.Random(9)
+    for i in range(30):
+        t=.40+.60*i/29; P,R=garis_(-.10,-.22+.44*(i%3)/2,252); q=P[int(t*45)]; s=r.uniform(.045,.10)*(1.15-.45*t); bola((q[0]+r.uniform(-.03,.03),q[1]-.05,q[2]+r.uniform(-.03,.03)),s,BU,14)
+    for i in range(9):
+        t=.46+.52*i/8; P,R=garis_(-.16,-.10,252); q=P[int(t*45)]; a=math.radians(250-252*t); d=(math.cos(a+.5),math.sin(a+.5)); alur([(q[0]+d[0]*u*.30-.09*u*u*math.sin(a),q[1],q[2]+d[1]*u*.30+.09*u*u*math.cos(a)-.16*u*u) for u in [j/6 for j in range(7)]],[max(.004,.052*(1-u/1.02)) for u in [j/6 for j in range(7)]],BU,3)
+    [bola((-.52+r.uniform(-.26,.30),-.30+r.uniform(-.22,.42),.30+r.uniform(0,.07)),r.uniform(.07,.14),BU,16) for _ in range(20)]
+    # bulan purnama yang menyala, dengan cincin emas
+    bola((ks+.05,-.10,kz-.03),.40,mat('#FFF4D2',.5,malam=('#FFE6A0',6.5,.85)),40); [bola((ks+.05+a,-.10-math.sqrt(max(.01,.156-a*a-b*b)),kz-.03+b),(c,.018,c),mat('#F2D9A4',.7,malam=('#FFCF78',4.5,.55)),14) for a,b,c in ((-.13,.12,.075),(.12,-.09,.095),(.05,.20,.05),(-.18,-.12,.045))]; cincin((ks+.05,-.10,kz-.03),.60,.020,E,(1.18,.34,0)); cincin((ks+.05,-.10,kz-.03),.69,.012,mat('#CFFBFF',.3,malam=('#7AF0FF',7,1.0)),(1.30,-.42,0))
+    for i in range(16): a=r.uniform(0,2*pi); q=r.uniform(.78,1.28); bola((ks+math.cos(a)*q*1.0,-.35+r.uniform(-.15,.3),kz+math.sin(a)*q*.92),r.uniform(.016,.042),mat('#D8FCFF',.15,cc=1,malam=('#8AF4FF',8,.9)),12)
+    [alur([(x0+.10*math.sin(j*.7+x0*5),-.62+.10*abs(x0),.27+.02*j) for j in range(5)],[.03*(1-j/5)+.004 for j in range(5)],BU,3) for x0 in (-.55,-.28,.02,.34,.60)]
 PESTA=['pm_stan_a','pm_stan_b','komidi_bawah','komidi_atap','kuda_a','kuda_b','kuda_c','sk_tenda','sk_kapal_tiang','sk_kapal','lp_menara','lp_tiang','lampion_a','lampion_b','lampion_air','balon_b','balon_c','balon_d','bl_landasan','kb_lengkung','kb_menara','kb_mobil','pr_mobil_a','pr_mobil_b','pr_gapura','pr_drum']
-ISTIMEWA=[f'{g}_{k}' for g in ('jamur','kastil','kapal','teko') for k in 'abc']+['mon_tempa','mon_otak']
+ISTIMEWA=[f'{g}_{k}' for g in ('jamur','kastil','kapal','teko') for k in 'abc']+['mon_tempa','mon_otak','mon_ombak']
 def tali_(a,b): a,b=Vector(a),Vector(b); d=b-a; o=tabung(tuple((a+b)/2),.006,d.length,'#F2E6CC',s=5,b=0); o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); return o
 
 # ================= POTRET =================
@@ -582,7 +613,7 @@ def data():
                 x,y=r2.uniform(*X),r2.uniform(*Y)
                 if lapang(x,y,rp,ri,rj,rs) and all(math.hypot(x-q[0],(y-q[1])/.85)>max(sp,q[3]) for q in PS): m=min([min(5.5,math.hypot(x-q[0],(y-q[1])/.85)) for q in PS] or [0])*.8+r2.random()*1.5-abs(x)*.10; bk=max(bk,(m,x,y)) if bk else (m,x,y)
             if bk: PS.append((bk[1],bk[2],k,sp))
-    petak(2,'m',1.62,1.55,.55,.75,2.4,(-7.5,8),(-4.6,8.5)); petak(6,'b',1.60,1.55,.50,.75,2.2,(-10.5,10.5),(-4.6,8.8)); petak(12,'k',1.28,1.25,.34,.55,1.35,(-11,11),(-4.8,9.2)); [print(k,round(x,1),round(y,1)) for x,y,k,_ in PS]
+    petak(2,'m',1.62,1.55,.55,.75,2.4,(-7.5,8),(-4.6,8.5)); petak(6,'b',1.60,1.55,.50,.75,2.2,(-10.5,10.5),(-4.6,8.8)); petak(12,'k',1.28,1.25,.34,.55,1.35,(-11,11),(-4.8,9.2)); petak(1,'m',1.50,1.40,.50,.70,2.2,(-8.5,8.5),(-4.6,6.5)); [print(k,round(x,1),round(y,1)) for x,y,k,_ in PS]
     PT2={k:[[*map(round,layar(x,y,tinggi(x,y))),round(y,2),[i for i,q in enumerate(IS) if math.hypot(x-q[1],(y-q[2])/.85)<(1.30 if k!='k' else .85)]] for x,y,k2,_ in PS if k2==k] for k in 'mbk'}
     J={'petak':PT2,'w':LB,'h':TG,'px':PX,'benda':D,'letak':L,'kedalaman':{n:round(y,2) for n,(x,y) in LETAK.items()},'isi':[[q[0],*map(round,layar(q[1],q[2],tinggi(q[1],q[2]))),round(q[2],2)] for q in IS],'bunga':[[*map(round,layar(x,y,tinggi(x,y))),round(y,2)] for x,y in BG2],'jembatan':[[*map(round,layar(x,y,.02)),y] for x,y in ((-.75,-1.62),(6.35,2.0))],'air':AIRT,'jalan':[[a,b,[[*map(round,layar(x,y,tinggi(x,y))),round(y,2)] for x,y in ((LETAK[a][0]+(LETAK[b][0]-LETAK[a][0])*k/8,LETAK[a][1]-.62+(LETAK[b][1]-LETAK[a][1])*k/8) for k in range(9))]] for J in JALAN for a,b in zip(J,J[1:])],'perahu':[list(map(round,layar(x,y,-.14))) for x,y in ((-10.8,-3.7),(-8.9,-3.2))],'kincir':list(map(round,(0,-1.46*CE*PX-.42*SE*PX))),'roda':[0,round(-1.62*CE*PX)]}
     open(A+'/kota-data.js','w').write('// Dibuat oleh alat/kota.py. Letak semua benda di gambar kota, dalam piksel.\nconst KOTA = '+json.dumps(J,separators=(',',':'))+';\nif (typeof module !== \'undefined\') module.exports = {KOTA};\n')

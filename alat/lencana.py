@@ -94,7 +94,7 @@ def salam(M,n=8,R=1.0,z=0,dari=.35,sd=2.35,sk=1): # dua dahan daun yang melingka
         for i in range(n):
             a=pi-(dari+(sd-dari)*i/(n-1)); g=halus([(0,0),(.085*sk,.13*sk),(0,.34*sk),(-.085*sk,.13*sk)],5); o=pelat(g,M,.04,.02,y=-.02-.004*i,lok=(s*sin(a)*R,cos(a)*R+z)); f=pi/2-a; f=f+1.05; f=f if s>0 else pi-f; o.rotation_euler=(pi/2,-(f-pi/2),0)
 def medali(n):
-    P={'awal':'perunggu','hijau1':'perunggu','biru':'perak','air':'perak','kaki':'perak','hijau7':'perak','tidur':'emas','fokus':'emas','hijau30':'emas','tugas100':'emas','bangkit':'merah','utuh':'pelangi','naga':'merah','phoenix':'merah','semesta':'pelangi','waktu':'pelangi','tempa':'merah','otak':'pelangi'}[n]; l1,l2,l3=LG[P]; f=430 if P=='pelangi' else 0; M=bahan('logam',l1,1,.18,film=f); T=bahan('terang',l2,1,.13,film=f*1.1); G=lambda c,v,e=.14:bahan('permata'+c,c,.3,.08,coat=.4,emi=e,var=v); D=lambda c:bahan('isi'+c,c,.6,.34,coat=.6); E=lambda c,r=.3:bahan('lak'+c,c,.1,r,coat=1); y=-.08
+    P={'ombak':'pelangi','awal':'perunggu','hijau1':'perunggu','biru':'perak','air':'perak','kaki':'perak','hijau7':'perak','tidur':'emas','fokus':'emas','hijau30':'emas','tugas100':'emas','bangkit':'merah','utuh':'pelangi','naga':'merah','phoenix':'merah','semesta':'pelangi','waktu':'pelangi','tempa':'merah','otak':'pelangi'}[n]; l1,l2,l3=LG[P]; f=430 if P=='pelangi' else 0; M=bahan('logam',l1,1,.18,film=f); T=bahan('terang',l2,1,.13,film=f*1.1); G=lambda c,v,e=.14:bahan('permata'+c,c,.3,.08,coat=.4,emi=e,var=v); D=lambda c:bahan('isi'+c,c,.6,.34,coat=.6); E=lambda c,r=.3:bahan('lak'+c,c,.1,r,coat=1); y=-.08
     if n=='awal': # langkah pertama: bendera di puncak bukit
         pita('#E8573F','#FFE7C9'); bingkai(poli(64,1),M,T,D('#6B2E16')); pelat(halus([(-.62,-.46),(-.30,-.10),(0,.08),(.28,-.16),(.62,-.46),(0,-.62)],6),M,.10,.04,y=y); tabung([(0,-.02),(0,.58)],.035,T,y=y-.06); pelat([(.03,.58),(.46,.42),(.03,.24)],E('#FF5A46'),.05,.03,y=y-.06)
     if n=='hijau1': # tunas pertama
@@ -136,6 +136,15 @@ def medali(n):
         ruas(16,1.10,.92,['#7A5AFF','#E05AC0','#4F9AFF','#FFB8F0']); pelat(poli(64,.94),D('#0C0830'),.06,.01,y=.05); pelat([poli(64,.93),poli(64,.86)[::-1]],T,.18,.02,y=-.06); bola((0,y-.05,0),.42,G('#8A4AF0','#F0C8FF',.25)); o=pelat([poli(64,.70),poli(64,.53)[::-1]],M,.02,.022,y=y-.05); o.rotation_euler=(pi/2-1.12,.30,0); [pelat([(x+a,z+q) for x,z in bintang(4,r,r*.34)],T,.05,.02,y=y) for a,q,r in ((.56,.50,.17),(-.58,-.48,.14),(-.52,.54,.10),(.60,-.40,.09))]
     if n=='waktu': # jam di dalam gir
         N=16; g=[(sin(a)*R,cos(a)*R) for i in range(N) for a,R in [((i+.08)*2*pi/N,1.12),((i+.46)*2*pi/N,1.12),((i+.56)*2*pi/N,.98),((i+.98)*2*pi/N,.98)]]; bingkai(g,M,T,D('#101C44'),.80,.72); [pelat([(sin(a)*.60-cos(a)*w,cos(a)*.60+sin(a)*w),(sin(a)*.60+cos(a)*w,cos(a)*.60-sin(a)*w),(sin(a)*L+cos(a)*w,cos(a)*L-sin(a)*w),(sin(a)*L-cos(a)*w,cos(a)*L+sin(a)*w)][::-1],T,.05,.012,y=y) for i in range(12) for a,L,w in [(i*pi/6,.44 if i%3==0 else .52,.030 if i%3==0 else .018)]]; tabung([(0,0),(-.24,.26)],.045,T,y=y-.10); tabung([(0,0),(.16,.50)],.030,T,y=y-.14); permata(poli(8,.12),G('#FF6AA8','#FFD6E8',.4),h=.12,y=y-.16,meja=.5); mahkota(T,G('#6FB4FF','#E0F0FF',.3),z=1.16,s=.44)
+    if n=='ombak': # gelombang memeluk bulan purnama di dalam cakram berduri. Yang paling langka
+        sayap(7,1.12,bahan('bulub','#2E6BFF',.95,.14,film=300),bahan('bulue','#FFE6A8',1,.12),2,z0=-.02); pelat(bintang(20,1.14,.93),T,.09,.035,y=.07); bingkai(poli(64,.96),bahan('krom2','#FFFFFF',1,.08,film=520),T,D('#080E36')); [permata(poli(6,.062),G('#3AD8FF','#EAFDFF',.6),h=.07,y=-.13,meja=.5,lok=(sin(a)*.865,cos(a)*.865)) for a in [i*2*pi/16+.196 for i in range(16)]]
+        bola((.17,y+.02,.02),.27,E('#FFF0C4',.75),(1,.42,1)); [bola((.17+a,y-.09,.02+b),r,E('#EFCF92',.4),(1,.25,1)) for a,b,r in ((-.08,.08,.05),(.09,-.05,.06),(.03,.14,.03))]
+        for q,(k,dx,dz,c,e) in enumerate([(1,0,0,'#0F3FC4',.10),(.86,.035,-.045,'#1E7CF2',.16),(.70,.06,-.10,'#4AC8FA',.24),(.50,.07,-.19,'#C8F8FF',.34)]):
+            L=[(-.66,-.26),(-.64,.10),(-.48,.42),(-.16,.60),(.20,.58),(.47,.36),(.54,.06),(.44,-.02),(.38,.20),(.18,.38),(-.06,.34),(-.20,.14),(-.20,-.12),(-.02,-.32),(.30,-.40),(.64,-.32),(.56,-.52),(.24,-.66),(-.14,-.66),(-.46,-.52)]
+            if q: L=[(-.66,-.26),(-.62,.08),(-.46,.36),(-.18,.52),(.10,.50),(-.02,.38),(-.16,.24),(-.24,.04),(-.20,-.16),(-.02,-.34),(.30,-.42),(.62,-.36),(.50,-.54),(.22,-.64),(-.14,-.64),(-.44,-.50)]
+            pelat(halus([(x*k+dx-(1-k)*.30,z*k+dz-(1-k)*.10) for x,z in L],5),E(c,e),.09,.035,y=y+.03-q*.055)
+        BU=E('#FFFFFF',.35); [bola((x,y-.10,z),r,BU,(1,.6,1)) for x,z,r in ((-.60,.26,.055),(-.50,.42,.07),(-.36,.54,.08),(-.20,.62,.075),(-.03,.66,.085),(.14,.65,.07),(.30,.58,.08),(.44,.45,.07),(.53,.30,.06),(.57,.14,.05),(.53,.0,.04))]; [pelat(halus([(x+a*k,z+b*k) for a,b in ((0,0),(.05,.10),(.02,.20),(.13,.16),(.12,.04))],5),BU,.06,.02,y=y-.08) for x,z,k in ((-.44,.50,.8),(-.12,.68,.9),(.22,.64,.9),(.50,.40,.8))]
+        mahkota(T,G('#5AE8FF','#F4FFFF',.6),z=1.10,s=.66)
     if n=='tempa': # palu di atas landasan, dengan nyala di belakang
         salam(T,9,1.04,0,.30,2.2,.95); bingkai(poli(8,.98,pi/8),M,T,D('#1C1016')); pelat([(x,z+.02) for x,z in nyala(.60)],E('#FF5A1A',.2),.06,.03,y=y+.02); pelat([(x*.6,z*.6-.10) for x,z in nyala(.60)],E('#FFC24A',.2),.06,.03,y=y-.03); K2=bahan('baja','#C8D2E4',1,.16); pelat([(-.60,-.16),(.40,-.16),(.40,-.30),(.16,-.36),(.20,-.52),(.36,-.62),(-.36,-.62),(-.20,-.52),(-.16,-.36),(-.34,-.32)][::-1],K2,.20,.035,y=y-.12); o=pelat(bulatk(.27,.15,.04),K2,.26,.03,y=y-.22,lok=(.16,.42)); o.rotation_euler=(pi/2,.62,0); o=pelat(bulatk(.045,.36,.03),bahan('gagang','#A8643A',.2,.4,coat=.5),.08,.02,y=y-.20,lok=(-.02,.14)); o.rotation_euler=(pi/2,.62,0)
     if n=='otak': # otak bercahaya di atas buku terbuka
@@ -181,12 +190,12 @@ def panggung(film):
 def jalankan(nm):
     global MAT; bersih(); MAT={}; ic=nm.startswith('i-')
     if ic: ikon(nm[2:]); k=panggung(1); k.data.lens=86 if nm=='i-bintang' else 92 if nm=='i-mental' else 104; k.location=(0,-9.6,.05); k.rotation_euler=(pi/2,0,0); bpy.context.scene.render.resolution_x=bpy.context.scene.render.resolution_y=min(UK,256)
-    else: medali(nm[2:]); k=panggung(nm in('m-utuh','m-semesta','m-waktu','m-otak')); k.data.lens=92; k.location=(0,-9.6,.95)
+    else: medali(nm[2:]); k=panggung(nm in('m-utuh','m-semesta','m-waktu','m-otak','m-ombak')); k.data.lens=92; k.location=(0,-9.6,.95)
     if ic: # ikon sedikit menoleh supaya ketebalannya terlihat
         for o in list(bpy.context.collection.objects):
             if o.type in('CURVE','MESH'): o.matrix_world=__import__('mathutils').Matrix.Rotation(.34,4,'Z')@__import__('mathutils').Matrix.Rotation(.10,4,'X')@(bpy.context.view_layer.update() or o.matrix_world)
     s=bpy.context.scene; f=f'/tmp/uji/len/{nm}.png'; s.render.filepath=f; bpy.ops.render.render(write_still=True)
     from PIL import Image; os.makedirs(A+'/img/medali',exist_ok=True); os.makedirs(A+'/img/ikon3d',exist_ok=True); im=Image.open(f); b=im.getbbox(); print(nm,b); (im.resize((160,160),Image.LANCZOS).save(f'{A}/img/ikon3d/{nm[2:]}.webp',quality=90) if ic else potong(im).save(f'{A}/img/medali/{nm[2:]}.webp',quality=90))
 os.makedirs('/tmp/uji/len',exist_ok=True)
-L=['m-'+x for x in('awal','hijau1','hijau7','hijau30','tugas100','kaki','air','tidur','bangkit','biru','fokus','utuh','naga','phoenix','semesta','waktu','tempa','otak')]+['i-'+x for x in('kerja','karya','tubuh','belajar','relasi','finansial','mental','spiritual','gembok','bintang')]
+L=['m-'+x for x in('awal','hijau1','hijau7','hijau30','tugas100','kaki','air','tidur','bangkit','biru','fokus','utuh','naga','phoenix','semesta','waktu','tempa','otak','ombak')]+['i-'+x for x in('kerja','karya','tubuh','belajar','relasi','finansial','mental','spiritual','gembok','bintang')]
 for nm in (L if PIL=='semua' else PIL.split(',')): jalankan(nm)

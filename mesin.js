@@ -153,6 +153,7 @@ const MEDALI = [
   {id: 'waktu', k: 'pelangi', n: 'Penjaga Waktu', d: 'Temukan kartu Beyond Gerbang Waktu', t: 1, v: (r) => +!!r.P[49]},
   {id: 'tempa', k: 'pelangi', n: 'Ditempa', d: 'Selesaikan campaign 30 Hari Ditempa', t: 1, v: (r) => +r.tempa},
   {id: 'otak', k: 'pelangi', n: 'Seratus Buku', d: 'Selesaikan campaign Big Brain Time', t: 100, v: (r) => r.buku},
+  {id: 'ombak', k: 'limited', n: 'Penakluk Ombak', d: 'Selesaikan 30 Hari Ditempa di level Penuh, dari hari pertama sampai terakhir', t: 1, v: (r) => +r.penuh},
   {id: 'utuh', k: 'pelangi', n: 'Manusia utuh', d: 'Kedelapan bidang mencapai level 3', t: 8, v: (r) => r.utuh}
 ];
 function rekap(semua, p, kini) {

@@ -18,7 +18,7 @@ def lembar(nama,L,W):   # satu lembar siang dan satu lembar malam untuk sekelomp
         q.save(f'{K}/{nama}{m}.webp',quality=86,method=6,alpha_quality=92)
     J.setdefault('ukuran',{})[nama]=[W,H]; J['lembar']=J['ukuran'].get('benda',[W,H])
     print(nama,W,H,[os.path.getsize(f'{K}/{nama}{m}.webp')//1024 for m in ('','-m')])
-import re; k=open(A+'/alat/kota.py').read(); PESTA=eval(re.search(r'^PESTA=(\[.*\])',k,re.M).group(1)); RUMAH=[f'{g}_{c}' for g in ('jamur','kastil','kapal','teko') for c in 'abc']+['mon_tempa','mon_otak']
+import re; k=open(A+'/alat/kota.py').read(); PESTA=eval(re.search(r'^PESTA=(\[.*\])',k,re.M).group(1)); RUMAH=[f'{g}_{c}' for g in ('jamur','kastil','kapal','teko') for c in 'abc']+['mon_tempa','mon_otak','mon_ombak']
 lembar('benda',[n for n in J['benda'] if n not in PESTA+RUMAH],1600); lembar('pesta',PESTA,1500); lembar('rumah',RUMAH,1200)
 for m in ('','-m'): shutil.copy(f'{M}/kota/dasar{m}.webp',f'{K}/dasar{m}.webp')
 open(A+'/kota-data.js','w').write(s[:i]+json.dumps(J,separators=(',',':'))+s[j:])

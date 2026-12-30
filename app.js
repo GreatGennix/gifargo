@@ -1,7 +1,7 @@
 // APP: keadaan, tindakan, dan perayaan. Gambarnya ada di layar.js.
 const S = {memuat: true, galat: '', contoh: false, profil: {}, hari: {}, lihat: 'hari', tgl: '', bulan: '', kal: 'bulan', bidang: '', dlg: null, fokus: null, mulai: null, daftar: false, tawar: '', lm: 'skin', titikJeli: {}, hlm: {}, atur: false, drp: false, urung: null, pling: null, gacha: null, metafora: null, tahanKota: '', kotaSim: null, buka: 'cat', nantiKartu: '', jamC: +new Date(2027, 4, 27, 13, 20), get pemilik() { return SIMPAN.pemilik; }};
 const AWAL = {nama: '', bangun: '06:00', tidur: '23:00', sapa: '07:00', jk: 'l', langkah: 10000, tema: 'burgundy', bahasa: 'id', lagu: 'london', keras: .4, efek: true, get rutin() { return []; }, get mimpi() { return []; }, get medali() { return []; }, lvl: 1};
-const TEMA = [{id: 'burgundy', n: 'Burgundy'}, {id: 'silver', n: 'Silver Pearl'}, {id: 'black', n: 'Metallic Black'}, {id: 'ocean', n: 'Ocean Wave'}, {id: 'emerald', n: 'Emerald Teal'}, {id: 'aurora', n: 'Tirai Aurora'}, {id: 'laut', n: 'Laut Bintang'}, {id: 'sakura', n: 'Senja Sakura'}];
+const TEMA = [{id: 'burgundy', n: 'Burgundy'}, {id: 'silver', n: 'Silver Pearl'}, {id: 'black', n: 'Metallic Black'}, {id: 'ocean', n: 'Ocean Wave'}, {id: 'emerald', n: 'Emerald Teal'}, {id: 'aurora', n: 'Tirai Aurora'}, {id: 'laut', n: 'Laut Bintang'}, {id: 'sakura', n: 'Senja Sakura'}, {id: 'kabin', n: 'Kabin Hangat'}];
 const LAYAR = ['hari', 'tujuan', 'kalender', 'badan', 'tahun', 'karakter', 'setelan', 'bersih'];
 
 const kini = () => S.contoh ? new Date(S.jamC) : new Date(), tglKini = () => iso(kini()), menitKini = () => { const d = kini(); return d.getHours() * 60 + d.getMinutes(); };
