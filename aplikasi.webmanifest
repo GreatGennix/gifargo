@@ -1,0 +1,25 @@
+{
+ "id": "/gifargo/",
+ "name": "GIFARGO",
+ "short_name": "GIFARGO",
+ "description": "Satu tugas setiap kali. Dashboard harian yang membuat kotamu tumbuh.",
+ "lang": "id",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2A0813",
+ "theme_color": "#2A0813",
+ "categories": ["productivity", "lifestyle", "health"],
+ "icons": [
+  {"src": "img/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "screenshots": [
+  {"src": "img/layar/1.jpg", "sizes": "864x1728", "type": "image/jpeg", "form_factor": "narrow", "label": "Hari Ini, satu tugas berikutnya"},
+  {"src": "img/layar/2.jpg", "sizes": "864x1728", "type": "image/jpeg", "form_factor": "narrow", "label": "Kota Tujuan Hidup di malam hari"},
+  {"src": "img/layar/3.jpg", "sizes": "864x1728", "type": "image/jpeg", "form_factor": "narrow", "label": "Tubuh hologram"},
+  {"src": "img/layar/4.jpg", "sizes": "864x1728", "type": "image/jpeg", "form_factor": "narrow", "label": "Karakter Gifargo"}
+ ]
+}

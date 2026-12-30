@@ -1,0 +1,56 @@
+// FOKUS: es yang mencair bersama pewaktunya (alat/es.py), lalu air yang memercik ke layar saat waktunya habis.
+const ESFOKUS = (() => {
+  const N = 28, SK = 440, F = new Image(); let cv = null, x = null, q = 0, jam = 0, lalu = 0, jalan = 0, tetes = [], riak = [], kabut = [], tT = 2, t2 = null; const tenang = matchMedia('(prefers-reduced-motion:reduce)');
+  const siapkan = () => { if (!F.src) F.src = 'img/es.webp'; }, petik = (y, n, P) => y.drawImage(F, (n % 6) * SK, Math.floor(n / 6) * SK, SK, SK, 0, 0, P, P), bagian = () => { const f = S.fokus; if (!f) return 0; const s = f.jalan ? Math.max(0, (f.akhir - Date.now()) / 1000) : f.sisa; return Math.min(1, Math.max(0, 1 - s / f.total)); };
+  function putar(t) {
+    if (!S.fokus) { jalan = 0; cv = null; return; } jalan = requestAnimationFrame(putar); const c = document.querySelector('.esK'); if (!c || document.hidden) return; if (c !== cv) { cv = c; x = c.getContext('2d'); q = bagian(); lalu = t; } const w = c.clientWidth, d = Math.min(2, devicePixelRatio || 1), P = Math.round(w * d); if (!P) return; if (c.width !== P) c.width = c.height = P; const dt = Math.min(.06, (t - lalu) / 1000 || .016); lalu = t; jam += dt; const tuju = bagian(); q += (tuju - q) * Math.min(1, dt * 1.6);
+    const i = q * (N - 1), a = Math.floor(i), f = i - a, b = Math.min(N - 1, a + 1); if (!F.complete || !F.naturalWidth) return; if (!t2) t2 = document.createElement('canvas'); if (t2.width !== P) t2.width = t2.height = P; const y = t2.getContext('2d'); y.globalCompositeOperation = 'source-over'; y.clearRect(0, 0, P, P); y.imageSmoothingQuality = 'high'; petik(y, a, P); if (f > .01) { y.globalAlpha = f; petik(y, b, P); y.globalAlpha = 1; }
+    if (!tenang.matches) { const k = (jam * .16) % 1.6 - .3, g = y.createLinearGradient(P * (k - .12), 0, P * (k + .12), P * .22); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.34)'); g.addColorStop(1, 'rgba(255,255,255,0)'); y.globalCompositeOperation = 'source-atop'; y.fillStyle = g; y.fillRect(0, 0, P, P); }
+    x.clearRect(0, 0, P, P); const cx = .495, cy = .745, g2 = x.createRadialGradient(P * cx, P * .58, 0, P * cx, P * .58, P * .46); g2.addColorStop(0, 'rgba(150,220,255,.26)'); g2.addColorStop(1, 'rgba(150,220,255,0)'); x.fillStyle = g2; x.fillRect(0, 0, P, P); x.drawImage(t2, 0, 0); if (tenang.matches) return;
+    // tetes jatuh dari sisi es ke genangan, lalu riaknya melebar
+    const tinggi = .36 * (1 - q) + .05, lebar = .25 * (1 - q * .62); if (S.fokus.jalan && q > .015 && q < .97 && (tT -= dt) < 0) { tT = 1.1 + Math.random() * 2.2; tetes.push({x: cx + (Math.random() - .5) * lebar * 1.5, y: cy - tinggi * (.35 + Math.random() * .3), v: 0, s: 0}); }
+    tetes = tetes.filter((o) => { o.s = Math.min(1, o.s + dt * 1.5); if (o.s >= 1) { o.v += dt * 1.5; o.y += o.v * dt; } else o.y += dt * .02; const r = P * .0085 * o.s; x.fillStyle = 'rgba(226,247,255,.92)'; x.beginPath(); x.ellipse(P * o.x, P * o.y, r * .85, r * (1 + Math.min(.9, o.v * 2)), 0, 0, 7); x.fill(); if (o.y > cy - .01) { riak.push({x: o.x, t: 0}); return false; } return true; });
+    riak = riak.filter((o) => { o.t += dt; const u = o.t / 1.6; if (u >= 1) return false; x.strokeStyle = `rgba(240,252,255,${(.75 * (1 - u)).toFixed(3)})`; x.lineWidth = d * 1.3; for (const e of [0, .22]) { const v = u - e; if (v > 0) { x.beginPath(); x.ellipse(P * o.x, P * cy, P * .13 * v, P * .042 * v, 0, 0, 7); x.stroke(); } } return true; });
+    if (kabut.length < 9 && q < .9 && Math.random() < dt * 1.6) kabut.push({x: cx + (Math.random() - .5) * .3, y: cy - tinggi, t: 0}); kabut = kabut.filter((o) => { o.t += dt; const u = o.t / 4; if (u >= 1) return false; const X = P * (o.x + Math.sin(o.t) * .02), Y = P * (o.y - u * .2), r = P * (.08 + u * .10), g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(224,244,255,${(.15 * Math.sin(u * Math.PI)).toFixed(3)})`); g.addColorStop(1, 'rgba(224,244,255,0)'); x.fillStyle = g; x.fillRect(X - r, Y - r, r * 2, r * 2); return true; });
+  }
+  return {mulai: () => { siapkan(); q = bagian(); tetes = []; riak = []; kabut = []; if (!jalan) jalan = requestAnimationFrame(putar); }, siapkan};
+})();
+
+// PERCIK: seluruh layar jadi kaca yang terkena air. Butiran memercik dari tengah, menempel, lalu mengalir turun.
+const PERCIK = (() => {
+  const VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }', FS = `precision highp float; uniform vec2 R; uniform float t; uniform vec4 D[52]; uniform float A;
+  void main(){ vec2 u = (gl_FragCoord.xy - .5 * R) / min(R.x, R.y); float f = 0.; vec2 g = vec2(0.);
+    for (int i = 0; i < 52; i++) { vec2 q = u - D[i].xy; float r = D[i].z; if (r < .0005) continue; float s = D[i].w; if (s > .01) { vec2 a = normalize(D[i].xy + vec2(.0001, .0501)); q -= a * dot(q, a) * (s / (1. + s)); } float d = dot(q, q) / (r * r); if (d < 1.) { float k = 1. - d; f += k * k; g += 4. * k * q / r; } }
+    vec3 c = vec3(0.); float a = 0.;
+    // selaput air yang mekar dari tengah, menipis, lalu pecah menjadi butiran
+    vec2 o = u + vec2(0., .05); float d = length(o), an = atan(o.y, o.x), T = clamp(t / .95, 0., 1.), rd = (1. - pow(1. - T, 2.2)) * 1.32 * (1. + .055 * sin(an * 5. + 1.3) + .040 * sin(an * 11. - 2.) + .020 * sin(an * 23.)); float hl = 1. - smoothstep(.42, 1., T), in1 = smoothstep(rd, rd - .05, d), lb = .10 + .12 * T, ring = smoothstep(rd - lb, rd - lb * .25, d) * in1; float lp = .5 + .5 * sin(d * 34. - t * 13. + sin(an * 9.) * .8);
+    float sa = in1 * hl * (.20 + .30 * ring + .10 * lp * smoothstep(.0, .5, d)); vec3 sc = mix(vec3(.40, .76, .98), vec3(.95, .99, 1.), clamp(ring * .75 + pow(lp, 5.) * .55 + smoothstep(rd - .018, rd - .004, d) * .6, 0., 1.)); c = sc; a = sa + in1 * hl * smoothstep(rd - .016, rd - .005, d) * .45;
+    if (f > .06) { float m = smoothstep(.07, .17, f), tp = 1. - smoothstep(.10, .62, f); vec3 n = normalize(vec3(g * .95, .62)); vec3 l = normalize(vec3(-.46, .74, .52)); float sp = pow(max(0., dot(n, normalize(l + vec3(0., 0., 1.)))), 90.), bw = smoothstep(.10, .85, -n.y), at = smoothstep(.15, .9, n.y); vec3 w = vec3(.66, .89, 1.); w = mix(w, vec3(.09, .33, .58), at * .85); w = mix(w, vec3(.97, 1., 1.), bw * .9); w += vec3(1.) * sp; float am = m * clamp(.13 + tp * .30 + at * .34 + bw * .46 + sp, 0., .97); c = mix(c, w, am / max(.001, max(a, am))); a = max(a, am); }
+    a = clamp(a * A, 0., 1.); gl_FragColor = vec4(c * a, a); }`;
+  let cv = null, gl = null, pr = null, U = {}, raf = 0, mati = false;
+  function siap() {
+    if (gl || mati) return !!gl; cv = document.createElement('canvas'); cv.className = 'percik'; cv.setAttribute('aria-hidden', 'true'); gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true}); if (!gl) { mati = true; return false; } const sh = (j, s) => { const o = gl.createShader(j); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); mati = true; } return o; };
+    pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (mati || !gl.getProgramParameter(pr, gl.LINK_STATUS)) { mati = true; gl = null; return false; } gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const p = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0); ['R', 't', 'D', 'A'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); }); return true;
+  }
+  function main(beku = null) {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || !siap()) return; cancelAnimationFrame(raf); document.body.append(cv); let sk = Math.min(1, 620 / Math.min(innerWidth, innerHeight)) * Math.min(1.25, devicePixelRatio || 1), lama = 0, bingkai = 0; const ukur = () => { cv.width = Math.round(innerWidth * sk); cv.height = Math.round(innerHeight * sk); gl.viewport(0, 0, cv.width, cv.height); }; ukur(); const ar = innerWidth / innerHeight, X = Math.max(1, ar) / 2, Y = Math.max(1, 1 / ar) / 2;
+    // tiap butir: melesat sambil memanjang, melambat, menempel, lalu turun dengan kecepatannya sendiri
+    const B = Array.from({length: 52}, (_, i) => { const a = i * 2.39996 + Math.random() * .5, j = .10 + Math.sqrt(i / 52) * 1.04 + Math.random() * .12, r = .017 + Math.random() ** 2.6 * .052; return {x: Math.cos(a) * j * X * 1.05, y: Math.sin(a) * j * Y * 1.05 + .02, r, w: .34 + j * .38, d: i / 52 * .10, g: .015 + r * (3 + Math.random() * 4), m: 1.0 + Math.random() * 1.1, f: Math.random() * 6}; }), D = new Float32Array(52 * 4), t0 = performance.now();
+    const LAMA = 4.6, kirim = (t) => {
+      B.forEach((b, i) => { const u = Math.max(0, Math.min(1, (t - b.d) / b.w)), e = 1 - (1 - u) ** 3, s = Math.max(0, t - b.m), jt = b.g * s * s * .5, lb = Math.max(0, 1 - s * .20); D[i * 4] = b.x * e + Math.sin(s * 2.1 + b.f) * .005 * Math.min(1, s); D[i * 4 + 1] = -.05 + (b.y + .05) * e - jt; D[i * 4 + 2] = t < b.d ? 0 : b.r * (u < 1 ? .62 + .5 * u : 1.12 + .22 * Math.exp(-(t - b.d - b.w) * 9) * Math.cos((t - b.d - b.w) * 26)) * lb; D[i * 4 + 3] = u < 1 ? (1 - u) * 1.9 : 0; });
+      gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.t, t); gl.uniform4fv(U.D, D); gl.uniform1f(U.A, Math.max(0, Math.min(1, (LAMA - t) / 1.2))); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    if (beku != null) { kirim(beku); return; }
+    let tl = t0; (function putar(n) { const t = (n - t0) / 1000; lama += n - tl; tl = n; if (++bingkai === 14 && lama / 14 > 30) { sk *= .6; ukur(); } if (t > LAMA || (!S.fokus && t > 2.4)) { cv.remove(); return; } raf = requestAnimationFrame(putar); kirim(Math.max(0, t)); })(t0);
+  }
+  return {main, siap};
+})();
+
+const lFokus = () => {
+  const f = S.fokus; if (!f) return ''; const s = f.jalan ? Math.max(0, (f.akhir - Date.now()) / 1000) : f.sisa, d = Math.ceil(s);
+  return `<div class="fks${f.habis ? ' habis' : ''}" role="dialog" aria-modal="true" aria-label="Mode fokus"><div class="fkA"><div class="fkj"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cr0" r="52" cx="60" cy="60"/><circle class="cr1 a" r="52" cx="60" cy="60" pathLength="100" stroke-dasharray="${Math.max(.01, s / f.total * 100)} 100"/></svg><b id="fkw">${dua(Math.floor(d / 60))}.${dua(d % 60)}</b></div></div>
+   <canvas class="esK" width="10" height="10" aria-hidden="true"></canvas>
+   <div class="fkB"><h2>${f.habis ? 'Waktunya habis' : e(f.n)}</h2><p>${f.habis ? `Esnya sudah mencair, dan ${Math.round(f.total / 60)} menitmu terpakai penuh.` : f.jalan ? 'Satu hal saja, sampai esnya mencair.' : 'Dijeda. Esnya ikut berhenti mencair.'}</p>
+   <div class="aksi">${f.habis ? '' : tbl('fokusJeda', `${ik(f.jalan ? 'jeda' : 'main')}${f.jalan ? 'Jeda' : 'Lanjut'}`, '', 'tb')}${tbl('fokusTambah', '+ 5 menit', '', 'tb')}${tbl('musik', ik(MUSIK.main ? 'jeda' : 'musik'), `aria-label="${MUSIK.main ? 'Matikan musik' : 'Nyalakan musik'}"`, 'bl' + (MUSIK.main ? ' hidup' : '') + (MUSIK.memuat ? ' muat' : ''))}</div>
+   <div class="aksi fkU">${tbl('fokusUsai', 'Keluar', 'data-ok="0"', 'tb')}${f.id ? tbl('fokusUsai', `${ik('cek')}Tugas selesai`, 'data-ok="1"', 'tb gelap') : ''}</div></div></div>`;
+};

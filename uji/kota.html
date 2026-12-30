@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><base href="/"><body style="margin:0;background:#35091A"><div class="kota" id="a" data-u="1" data-g="hero" style="position:relative;width:100vw;height:100vh;overflow:hidden"></div>
+<style>.kotaK{position:absolute;inset:0;width:100%;height:100%}</style>
+<script>const S={};</script><script src="/mesin.js"></script><script src="/skin.js"></script><script src="/kota-data.js"></script><script src="/kota.js"></script>
+<script>const q=new URLSearchParams(location.search),n=+q.get('n')||0;const semua=Object.values(BANGUNAN).flat();const URT=[0,1,2].flatMap(i=>Object.values(BANGUNAN).map(b=>b[i]));
+LANSKAP.pakai({w:1,hias:+q.get('h')||0,bunga:+q.get('b')||0,bangunan:URT.slice(0,n),jadi:n,ramai:Math.min(1,n/12+(+q.get('h')||0)/160),menit:+q.get('m')||720,skin:'perintis'});document.getElementById('a').dataset.g=q.get('g')||'hero';if(q.get('ke'))LANSKAP.ke(q.get('ke'));</script></body></html>
