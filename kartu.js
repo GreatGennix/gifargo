@@ -61,7 +61,9 @@ const dlgPeluang = () => { const T = tglKini(), sis = (tk, n) => Math.max(1, n -
 // ditawarkan sekali di hari baru, sesudah layarnya tenang
 const kartuMenunggu = () => !S.contoh && !S.mulai && !S.memuat && S.profil.siap && !S.gacha && (S.hari[tglKini()] || {}).kartu === undefined;
 const bonusMenunggu = () => !S.contoh && !S.gacha && (S.profil.bonus || [])[0];
-function tawarKartu(ms = 700) { setTimeout(() => { if (!kartuMenunggu() || S.dlg || S.fokus || S.raya || S.nantiKartu === tglKini() || PANDU.aktif) return; bukaGacha(); }, ms); }
+// orang yang sedang mengetik tidak disela: pop-upnya menunggu
+const sedangKetik = () => { const f = document.activeElement; return !!f && (f.tagName === 'TEXTAREA' || (f.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'file', 'button'].includes(f.type))); };
+function tawarKartu(ms = 700) { setTimeout(() => { if (sedangKetik()) { tawarKartu(4000); return; } if (!kartuMenunggu() || S.dlg || S.fokus || S.raya || S.nantiKartu === tglKini() || PANDU.aktif) return; bukaGacha(); }, ms); }
 const muatKartu = (i) => { const K = KARTU[i]; (K.tk > 3 ? ['-l', '-s'] : ['']).forEach((x) => { new Image().src = `img/kartu/${K.id}${x}.webp`; }); new Image().src = 'img/hadiah/punggung.webp'; };
 function bukaGacha(b = null) { const i = ambilKartu(S.hari, tglKini(), b ? {min: b.min} : {}); S.gacha = {t: 'pak', i, h: tglKini(), b: b ? b.dari : '', min: b ? b.min : 1}; muatKartu(i); BUNYI.main('pling'); gambar(); }
 Object.assign(AKSI, {
